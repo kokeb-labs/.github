@@ -13,15 +13,15 @@ checks; [driver.md](../driver.md) is the contract.
 - [ ] No org prefix anywhere: no `kb_`, `kb::`, `KB_` or other brand in names, macros, targets, files or options
 
 ### Code
-- [ ] Everything in `namespace <chip>`; class `<chip>::<CHIP>`; umbrella header `inc/<chip>.hpp`, implementation `src/<chip>.ipp`
+- [ ] Everything in `namespace <chip>`; class `<chip>::<CHIP>`; umbrella header `inc/<chip>.hpp`, implementation `src/<chip>.ipp`; `#ifndef` include guards per the naming standard, no `#pragma`
 - [ ] Port base `<chip>::<Bus>Interface<Derived>` and concept `<chip>::<Bus>Port`; required hooks not declared in the base
 - [ ] Hooks PascalCase, `noexcept`, `bool`, raw bytes only; the driver never configures the bus
 - [ ] Optional hooks detected with `requires` in one helper; a missing delay hook fails to compile
 - [ ] `enum class Error : uint8_t` with the base set at values 0 to 9, chip-specific values from 16, each one returned somewhere; `ToString()`
 - [ ] `Result<T>` / `Result<void>` with `ok()` and `[[nodiscard]]` on every fallible call
 - [ ] Every port failure propagates; no getter returns a stale or zero value after a failed read
-- [ ] `noexcept` constructor with no I/O; `Initialize(const Config& = {})` resets, checks the chip ID, applies config
-- [ ] `EnsureInitialized()`, `IsInitialized()`, `Deinitialize()`; every I/O call returns `NotInitialized` before init
+- [ ] `noexcept` constructor with no I/O, `Config` last and defaulted
+- [ ] `EnsureInitialized()` the only public start (validates, resets, checks the chip ID, applies config); no public `Initialize()`; `ApplyConfig()`, `IsInitialized()`, `Deinitialize()`; every I/O call returns `NotInitialized` before the start
 - [ ] `Config` struct with unit-suffixed fields and datasheet defaults; Kconfig only through `inc/<chip>_kconfig.hpp`
 - [ ] Product choices (channels, features, profiles) are `Config` fields, not compile-time switches
 - [ ] No heap, exceptions, RTTI, `std::function`, `std::string`, `printf`, static mutable state; no locking, no RTOS
@@ -53,10 +53,10 @@ checks; [driver.md](../driver.md) is the contract.
 - [ ] `CHANGELOG.md` with `## [Unreleased]`
 
 ### kb-core (separate PRs, after the first release)
-- [ ] Submodule `drivers/driver-<chip>/` in kb-core pinned to the release tag; `catalog/compat.yml` entry
+- [ ] Submodule `components/drivers/driver-<chip>/` in kb-core pinned to the release or rc tag; row in `cmake/kb_drivers.cmake`; `catalog/compat.yml` regenerated
 - [ ] Handler per the [new handler checklist](new-handler.md)
 
 ### Exceptions (only if they apply)
-- [ ] MCU-bound: README, Contract page and `driver.yml` say so; the peripheral backend lives in kb-core `interfaces/mcu/<family>/`; MCU gate row added
-- [ ] Protocol client: remote identity check replaces the chip-ID check
+- [ ] MCU-bound: README, Contract page and `driver.yml` say so; the peripheral is a `kb::iface` contract satisfied by the MCU's port; MCU gate row added
+- [ ] Protocol client: remote identity check replaces the chip-ID check in `EnsureInitialized()`
 ```

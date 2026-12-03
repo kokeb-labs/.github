@@ -1,4 +1,4 @@
-# Kokeb Labs org-wide clang-format configuration (clang-format 20).
+# Org-wide clang-format configuration (clang-format 20).
 # Source of truth: https://github.com/kokeb-labs/.github/tree/main/standards/config
 # Copy into _config/ unchanged; see standards/naming-and-style.md#formatting.
 ---

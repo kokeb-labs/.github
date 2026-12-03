@@ -59,7 +59,7 @@ Drivers are separate repositories; kb-core includes each one as a Git submodule 
 1. Change the driver (for example `driver-pcal95555`), merge, and tag a release if consumers need it.
 2. In `kb-core`, bump that driver's submodule to the new tag in its own pull request, and update the handler if
    the API changed.
-3. Board HALs and products bump their `kb-core` pin the same way.
+3. HALs and products bump their `kb-core` pin the same way.
 
 Never point a submodule at an unmerged branch, and never edit code inside a submodule checkout; change the
 submodule's own repository first.
