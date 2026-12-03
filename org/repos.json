@@ -156,9 +156,9 @@
             "gate"
           ]
         },
-        "hal-flux": {
+        "hal-plexus": {
           "kind": "hal",
-          "description": "Flux HAL: the hardware layer of the Flux V1 valve manifold controller on ESP32-S3, built on kb-core, drivers and port-esp32. Devicetree-configured.",
+          "description": "Plexus HAL: the hardware layer of the Plexus valve controller board (drives valve manifolds) on ESP32-S3, built on kb-core, drivers and port-esp32. Devicetree-configured.",
           "topics": [
             "kokeb-labs",
             "hal",
