@@ -138,6 +138,70 @@
           "kind": "meta",
           "description": "Driver factory: job state, evidence and CI-slot locks for agent-built drivers (private)",
           "required_checks": []
+        },
+        "hal-nefas": {
+          "kind": "hal",
+          "description": "Nefas HAL: the hardware layer of the Nefas gas controller on STM32H747 modules, built on kb-core, drivers, port-stm32 and the module BSPs. Devicetree-configured.",
+          "topics": [
+            "kokeb-labs",
+            "hal",
+            "embedded",
+            "cpp20",
+            "stm32h747",
+            "devicetree",
+            "dual-core"
+          ],
+          "homepage": "",
+          "required_checks": [
+            "gate"
+          ]
+        },
+        "hal-flux": {
+          "kind": "hal",
+          "description": "Flux HAL: the hardware layer of the Flux V1 valve manifold controller on ESP32-S3, built on kb-core, drivers and port-esp32. Devicetree-configured.",
+          "topics": [
+            "kokeb-labs",
+            "hal",
+            "embedded",
+            "cpp20",
+            "esp32-s3",
+            "devicetree"
+          ],
+          "homepage": "",
+          "required_checks": [
+            "gate"
+          ]
+        },
+        "hal-vortex": {
+          "kind": "hal",
+          "description": "Vortex HAL: the hardware layer of the Vortex V1 motor node on ESP32-C6, built on kb-core, drivers and port-esp32. Devicetree-configured.",
+          "topics": [
+            "kokeb-labs",
+            "hal",
+            "embedded",
+            "cpp20",
+            "esp32-c6",
+            "devicetree"
+          ],
+          "homepage": "",
+          "required_checks": [
+            "gate"
+          ]
+        },
+        "bsp-template": {
+          "kind": "template",
+          "description": "Start a new board support package: the BSP contract (vendor tool input, pinned generation, patches with reasons, overlay and hooks), devicetree output, checks and CI.",
+          "topics": [
+            "kokeb-labs",
+            "template",
+            "bsp",
+            "embedded",
+            "devicetree"
+          ],
+          "homepage": "",
+          "required_checks": [
+            "gate"
+          ]
         }
       }
     },
@@ -663,6 +727,40 @@
             "kb-driver"
           ],
           "homepage": ""
+        },
+        "bsp-synapse-micro-h7": {
+          "kind": "bsp",
+          "description": "Board support package for the Synapse Micro H7 module (STM32H747, Portenta-compatible): CubeMX variants, overlay, devicetree, both cores.",
+          "topics": [
+            "kokeb-labs",
+            "bsp",
+            "embedded",
+            "stm32h747",
+            "stm32cubemx",
+            "devicetree",
+            "dual-core"
+          ],
+          "homepage": "",
+          "required_checks": [
+            "gate"
+          ]
+        },
+        "bsp-portenta-h7": {
+          "kind": "bsp",
+          "description": "Board support package for the Arduino Portenta H7 (STM32H747): CubeMX variants, overlay, devicetree, both cores.",
+          "topics": [
+            "kokeb-labs",
+            "bsp",
+            "embedded",
+            "stm32h747",
+            "portenta-h7",
+            "stm32cubemx",
+            "devicetree"
+          ],
+          "homepage": "",
+          "required_checks": [
+            "gate"
+          ]
         }
       }
     },
@@ -736,6 +834,35 @@
             "open-hardware",
             "footprints",
             "symbols"
+          ],
+          "homepage": "",
+          "required_checks": [
+            "gate"
+          ]
+        },
+        "board-synapse-micro-h7": {
+          "kind": "board",
+          "description": "Synapse Micro H7: an STM32H747 module compatible with the Portenta H7 form factor, without the radio, with an on-board SWD connector. Design records and interface package.",
+          "topics": [
+            "kokeb-labs",
+            "board",
+            "stm32h747",
+            "som",
+            "portenta-compatible"
+          ],
+          "homepage": "",
+          "required_checks": [
+            "gate"
+          ]
+        },
+        "board-nefas-carrier": {
+          "kind": "board",
+          "description": "Nefas carrier: the carrier board for Portenta-compatible H7 modules in the Nefas gas controller. Design records and interface package.",
+          "topics": [
+            "kokeb-labs",
+            "board",
+            "carrier",
+            "stm32h747"
           ],
           "homepage": "",
           "required_checks": [
