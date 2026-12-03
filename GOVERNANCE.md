@@ -14,9 +14,10 @@ team change, not a rewrite.
 ## How decisions are made
 
 - **Day to day:** in pull requests. A maintainer merges when CI passes and the change follows the
-  [engineering standard](standards/README.md).
-- **Rules and architecture:** an ADR in [`standards/adr/`](standards/adr), proposed in a pull request to this
-  repository and open for comment for at least seven days unless it fixes a defect.
+  [engineering standard](https://kokeb-labs.github.io/handbook/).
+- **Rules and architecture:** a decision record in the handbook's
+  [`docs/adr/`](https://kokeb-labs.github.io/handbook/adr/), proposed in a pull request to `kokeb-labs/handbook` and
+  open for comment for at least seven days unless it fixes a defect.
 - **Disagreements:** discussed in the pull request or ADR. If maintainers still disagree, the owners decide and
   record why.
 

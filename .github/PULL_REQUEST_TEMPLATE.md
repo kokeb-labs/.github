@@ -20,6 +20,6 @@
 - [ ] README, `docs/` and Doxygen updated for any behaviour or API change
 - [ ] `CHANGELOG.md` entry under `## [Unreleased]`; breaking changes under `### Breaking`
 - [ ] Tests added or updated, including failure paths
-- [ ] Follows the [engineering standard](https://github.com/kokeb-labs/.github/blob/main/standards/README.md),
+- [ ] Follows the [engineering standard](https://kokeb-labs.github.io/handbook/),
       or each deviation is listed here
 - [ ] No secrets, credentials or vendor datasheet files

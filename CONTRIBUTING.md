@@ -1,8 +1,8 @@
 # Contributing to Kokeb Labs
 
 This applies to every repository in the `kokeb-labs` organization unless the repository has its own
-`CONTRIBUTING.md`. The full rules are in the [engineering standard](standards/README.md); this page is the short
-version for a first pull request. Where they differ, the standard wins.
+`CONTRIBUTING.md`. The full rules are in the [engineering standard](https://kokeb-labs.github.io/handbook/); this
+page is the short version for a first pull request. Where they differ, the standard wins.
 
 ## Before you start
 
@@ -48,9 +48,9 @@ observed, or write "not verified on hardware" with the steps someone should run.
 ## Timing
 
 Every FreeRTOS project in the organization runs the tick at 1000 Hz (`CONFIG_FREERTOS_HZ=1000` in
-`sdkconfig.defaults`, and in `sdkconfig` if one is committed). Delays round up and wait at least the requested time.
+`sdkconfig.defaults`; a generated `sdkconfig` is never committed). Delays round up and wait at least the requested time.
 Convert milliseconds with the kb-core helpers, never with a raw tick count. Details:
-[threading and timing](standards/threading-and-timing.md).
+[threading and timing](https://kokeb-labs.github.io/handbook/standards/threading-and-timing/).
 
 ## How a change reaches a product
 
@@ -67,7 +67,7 @@ submodule's own repository first.
 ## Documentation
 
 Update the README and `docs/` in the same pull request as the code they describe. Public headers carry Doxygen
-comments. See [documentation](standards/docs.md).
+comments. See [documentation](https://kokeb-labs.github.io/handbook/standards/docs/).
 
 ## Conduct and security
 

@@ -89,7 +89,7 @@ verified on hardware yet.
 | Use a driver | [The driver list](https://kokeb-labs.github.io/projects/#chip-drivers) |
 | Ask for a chip that has no driver | [Request a driver](https://github.com/kokeb-labs-drivers/driver-requests/issues/new?template=request-driver.yml) with a link to the vendor's public datasheet; a thumbs-up on an existing request is a vote |
 | Write a driver | Start from [`driver-template`](https://github.com/kokeb-labs/driver-template) |
-| Learn the rules | The [engineering standard](https://github.com/kokeb-labs/.github/blob/main/standards/README.md) and the [handbook](https://kokeb-labs.github.io/handbook/) |
+| Learn the rules | The [handbook](https://kokeb-labs.github.io/handbook/), the one engineering standard |
 | Contribute a change | [Contributing](https://github.com/kokeb-labs/.github/blob/main/CONTRIBUTING.md): branches, commits, the DCO sign-off and the CI gate |
 | Report a vulnerability | Privately, as the [security policy](https://github.com/kokeb-labs/.github/blob/main/SECURITY.md) says |
 | Ask a question | [Discussions](https://github.com/kokeb-labs/.github/discussions) or [Support](https://github.com/kokeb-labs/.github/blob/main/SUPPORT.md) |
