@@ -1,8 +1,8 @@
 # Checklist: new repository
 
-The life of a repository from creation to its first release, in the order that works. A driver also follows
-[new-driver.md](new-driver.md) and the template's `release` skill; the reasons for the order are in the template's
-`docs/repo-setup.md`, section 6.
+The life of a repository from creation to its first release, in the order that works. A driver also follows the
+handbook's [new-driver checklist](https://kokeb-labs.github.io/handbook/checklists/new-driver/) and the template's
+`release` skill; the reasons for the order are in the template's `docs/repo-setup.md`, section 6.
 
 ```markdown
 ### 1. Create and declare

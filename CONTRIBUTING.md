@@ -1,8 +1,8 @@
 # Contributing to Kokeb Labs
 
 This applies to every repository in the `kokeb-labs` organization unless the repository has its own
-`CONTRIBUTING.md`. The full rules are in the [engineering standard](standards/README.md); this page is the short
-version for a first pull request. Where they differ, the standard wins.
+`CONTRIBUTING.md`. The full rules are in the [engineering standard](https://kokeb-labs.github.io/handbook/); this
+page is the short version for a first pull request. Where they differ, the standard wins.
 
 ## Before you start
 
@@ -48,9 +48,9 @@ observed, or write "not verified on hardware" with the steps someone should run.
 ## Timing
 
 Every FreeRTOS project in the organization runs the tick at 1000 Hz (`CONFIG_FREERTOS_HZ=1000` in
-`sdkconfig.defaults`, and in `sdkconfig` if one is committed). Delays round up and wait at least the requested time.
+`sdkconfig.defaults`; a generated `sdkconfig` is never committed). Delays round up and wait at least the requested time.
 Convert milliseconds with the kb-core helpers, never with a raw tick count. Details:
-[threading and timing](standards/threading-and-timing.md).
+[threading and timing](https://kokeb-labs.github.io/handbook/standards/threading-and-timing/).
 
 ## How a change reaches a product
 
@@ -59,7 +59,7 @@ Drivers are separate repositories; kb-core includes each one as a Git submodule 
 1. Change the driver (for example `driver-pcal95555`), merge, and tag a release if consumers need it.
 2. In `kb-core`, bump that driver's submodule to the new tag in its own pull request, and update the handler if
    the API changed.
-3. Board HALs and products bump their `kb-core` pin the same way.
+3. HALs and products bump their `kb-core` pin the same way.
 
 Never point a submodule at an unmerged branch, and never edit code inside a submodule checkout; change the
 submodule's own repository first.
@@ -67,7 +67,7 @@ submodule's own repository first.
 ## Documentation
 
 Update the README and `docs/` in the same pull request as the code they describe. Public headers carry Doxygen
-comments. See [documentation](standards/docs.md).
+comments. See [documentation](https://kokeb-labs.github.io/handbook/standards/docs/).
 
 ## Conduct and security
 

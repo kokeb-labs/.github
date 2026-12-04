@@ -1,15 +1,17 @@
 # AGENTS.md
 
 `kokeb-labs/.github` holds the organization profile, the community files every repository inherits, the `org/`
-settings-as-code, the brand files and the Kokeb Labs engineering standard in [`standards/`](standards/README.md).
+settings-as-code and the brand files. The Kokeb Labs engineering standard lives in the
+[handbook](https://kokeb-labs.github.io/handbook/) (`kokeb-labs/handbook`); [`standards/`](standards/README.md) here only
+points to it and keeps the org checklists.
 
-Agents working here or in any Kokeb Labs repository follow [`standards/agents.md`](standards/agents.md). Read it
-first.
+Agents working here or in any Kokeb Labs repository follow the handbook's
+[agents page](https://kokeb-labs.github.io/handbook/standards/agents/). Read it first.
 
 ## This repository
 
-- `standards/`: the standard. A rule change comes with an ADR in `standards/adr/` and updates every page, checklist
-  and config it touches.
+- `standards/`: a pointer to the handbook and the org checklists (new organization, new repository). A change to
+  the standard is a pull request to `kokeb-labs/handbook`, never a page here.
 - `org/`: settings, security, rulesets and labels as code, for `kokeb-labs`, `kokeb-labs-drivers` and
   `kokeb-labs-open-boards`. Agents may run `org/kokeb_org.py` without `--apply` to show the plan; only an
   organization owner runs it with `--apply`.

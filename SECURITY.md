@@ -24,7 +24,7 @@ rather than the core that uses it). We move it if needed.
 
 In scope:
 
-- Chip drivers (`driver-*`), `kb-core`, `kb-hal-common`, `pincfg` and the templates.
+- Chip drivers (`driver-*`), MCU ports (`port-*`), `kb-core` and the templates.
 - CI and build tooling (`ci-tools`, `espidf-tools`) and the GitHub Actions workflows in every repository, for
   example a secret exposed to a pull request from a fork, or untrusted input reaching a privileged job.
 - Code that handles keys, firmware images or updates: secure-element integration, image signing and verification,
