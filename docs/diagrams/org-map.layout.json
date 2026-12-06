@@ -1,0 +1,89 @@
+{
+ "direction": "TB",
+ "edges": [
+  {
+   "from": "ent",
+   "to": "platform",
+   "via": [
+    [
+     0,
+     236
+    ],
+    [
+     0,
+     343
+    ]
+   ]
+  },
+  {
+   "from": "ent",
+   "to": "drivers",
+   "via": []
+  },
+  {
+   "from": "ent",
+   "to": "boards",
+   "via": []
+  },
+  {
+   "from": "ent",
+   "to": "hil",
+   "via": []
+  },
+  {
+   "from": "drivers",
+   "to": "platform",
+   "via": []
+  },
+  {
+   "from": "boards",
+   "to": "platform",
+   "via": []
+  },
+  {
+   "from": "hil",
+   "to": "platform",
+   "via": []
+  }
+ ],
+ "engine": "graphviz dot 2.43.0 (recorded for the reader; render never reads it)",
+ "figkit_layout": 1,
+ "id": "org-map",
+ "input": "8989bcbf2e3dcf875529ab6caeb9e26ed43f6bf63d865d8d55edea6354b7ec13",
+ "nodes": {
+  "boards": [
+   340,
+   246,
+   302,
+   88
+  ],
+  "drivers": [
+   28,
+   236,
+   256,
+   107
+  ],
+  "ent": [
+   208,
+   0,
+   230,
+   107
+  ],
+  "hil": [
+   698,
+   236,
+   230,
+   107
+  ],
+  "platform": [
+   208,
+   472,
+   230,
+   125
+  ]
+ },
+ "size": [
+  928,
+  597
+ ]
+}

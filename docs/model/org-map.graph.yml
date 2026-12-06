@@ -1,0 +1,39 @@
+---
+kind: graph
+id: org-map
+title: The enterprise and its organizations
+kicker: Org map
+subtitle: One enterprise sets the shared rules. The platform organization serves the three product organizations.
+alt: >-
+  The Kokeb Labs enterprise holds the platform organization kokeb-labs and three product organizations,
+  kokeb-labs-drivers, kokeb-labs-open-boards and kokeb-labs-hil, which all use the platform's CI, templates and
+  handbook.
+reads: >-
+  The Kokeb Labs enterprise sits on top and sets the shared policies, rulesets and Actions policy for every
+  organization. Below it, the platform organization kokeb-labs holds the handbook, ci-tools, the repository
+  templates, the default .github files and the portal. The three product organizations are kokeb-labs-drivers for
+  chip drivers and ports, kokeb-labs-open-boards for boards and KiCad libraries, and kokeb-labs-hil for the HIL
+  stations. Each product organization calls the reusable workflows in ci-tools, starts repositories from the
+  platform templates and follows the handbook.
+direction: TB
+node_width: 230
+legend:
+  - [brand, enterprise]
+  - [teal, platform]
+  - [blue, product]
+  - ["~solid", sets rules]
+  - ["~dashed", uses]
+nodes:
+  - {id: ent, label: Kokeb Labs enterprise, tone: brand, accent: true, lines: [policies, rulesets, Actions policy]}
+  - {id: platform, label: kokeb-labs, tone: teal, accent: true, tag: platform, lines: [handbook, ci-tools, templates, portal]}
+  - {id: drivers, label: kokeb-labs-drivers, tone: blue, tag: product, lines: [chip drivers, ports, BSPs]}
+  - {id: boards, label: kokeb-labs-open-boards, tone: blue, tag: product, lines: [boards, KiCad libraries]}
+  - {id: hil, label: kokeb-labs-hil, tone: blue, tag: product, lines: [HIL stations, Deck, depot]}
+edges:
+  - {from: ent, to: platform, label: rules}
+  - {from: ent, to: drivers, label: rules}
+  - {from: ent, to: boards, label: rules}
+  - {from: ent, to: hil, label: rules}
+  - {from: drivers, to: platform, label: CI and templates, dashed: true}
+  - {from: boards, to: platform, label: CI and templates, dashed: true}
+  - {from: hil, to: platform, label: CI and handbook, dashed: true}

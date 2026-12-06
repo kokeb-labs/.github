@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1108" height="796" viewBox="0 0 1108 796" role="img" aria-labelledby="org-map-title org-map-desc" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" class="fk">
+<title id="org-map-title">The enterprise and its organizations</title>
+<desc id="org-map-desc">The Kokeb Labs enterprise holds the platform organization kokeb-labs and three product organizations, kokeb-labs-drivers, kokeb-labs-open-boards and kokeb-labs-hil, which all use the platform's CI, templates and handbook.</desc>
+<style>
+.fk{--fk-blue-soft:#BCD2F9;--fk-blue-strong:#2563EB;--fk-blue-text:#1E429F;--fk-blue-tint:#EAF2FF;--fk-brand-strong:#9A4A17;--fk-brand-text:#7A360E;--fk-brand-tint:#FBEFE6;--fk-canvas:#FFFFFF;--fk-card:#FFFFFF;--fk-frame:#E2E7EE;--fk-hair:#E2E7EE;--fk-ink:#0E1726;--fk-ink2:#2B3442;--fk-line:#738093;--fk-muted:#566070;--fk-rail:#7C8798;--fk-teal-soft:#A6DCD5;--fk-teal-strong:#0B7A72;--fk-teal-text:#0B5F59;--fk-teal-tint:#E6F6F4;}
+@media (prefers-color-scheme:dark){.fk{--fk-blue-soft:#2B4C78;--fk-blue-strong:#60A5FA;--fk-blue-text:#BFDBFE;--fk-blue-tint:#13233A;--fk-brand-strong:#F4B942;--fk-brand-text:#F8D27A;--fk-brand-tint:#2A2113;--fk-canvas:#0E131A;--fk-card:#151C26;--fk-frame:#283241;--fk-hair:#252F3C;--fk-ink:#E8EDF3;--fk-ink2:#D2DAE4;--fk-line:#6C7889;--fk-muted:#9AA6B5;--fk-rail:#6C7889;--fk-teal-soft:#215A54;--fk-teal-strong:#2BB3A3;--fk-teal-text:#A7F3E6;--fk-teal-tint:#0F2A28;}}
+:root[data-theme="dark"] .fk,[data-md-color-scheme="slate"] .fk{--fk-blue-soft:#2B4C78;--fk-blue-strong:#60A5FA;--fk-blue-text:#BFDBFE;--fk-blue-tint:#13233A;--fk-brand-strong:#F4B942;--fk-brand-text:#F8D27A;--fk-brand-tint:#2A2113;--fk-canvas:#0E131A;--fk-card:#151C26;--fk-frame:#283241;--fk-hair:#252F3C;--fk-ink:#E8EDF3;--fk-ink2:#D2DAE4;--fk-line:#6C7889;--fk-muted:#9AA6B5;--fk-rail:#6C7889;--fk-teal-soft:#215A54;--fk-teal-strong:#2BB3A3;--fk-teal-text:#A7F3E6;--fk-teal-tint:#0F2A28;}
+:root[data-theme="light"] .fk,[data-md-color-scheme="default"] .fk{--fk-blue-soft:#BCD2F9;--fk-blue-strong:#2563EB;--fk-blue-text:#1E429F;--fk-blue-tint:#EAF2FF;--fk-brand-strong:#9A4A17;--fk-brand-text:#7A360E;--fk-brand-tint:#FBEFE6;--fk-canvas:#FFFFFF;--fk-card:#FFFFFF;--fk-frame:#E2E7EE;--fk-hair:#E2E7EE;--fk-ink:#0E1726;--fk-ink2:#2B3442;--fk-line:#738093;--fk-muted:#566070;--fk-rail:#7C8798;--fk-teal-soft:#A6DCD5;--fk-teal-strong:#0B7A72;--fk-teal-text:#0B5F59;--fk-teal-tint:#E6F6F4;}
+.fk-f-blue-soft{fill:var(--fk-blue-soft)}.fk-s-blue-soft{stroke:var(--fk-blue-soft)}
+.fk-f-blue-strong{fill:var(--fk-blue-strong)}.fk-s-blue-strong{stroke:var(--fk-blue-strong)}
+.fk-f-blue-text{fill:var(--fk-blue-text)}.fk-s-blue-text{stroke:var(--fk-blue-text)}
+.fk-f-blue-tint{fill:var(--fk-blue-tint)}.fk-s-blue-tint{stroke:var(--fk-blue-tint)}
+.fk-f-brand-strong{fill:var(--fk-brand-strong)}.fk-s-brand-strong{stroke:var(--fk-brand-strong)}
+.fk-f-brand-text{fill:var(--fk-brand-text)}.fk-s-brand-text{stroke:var(--fk-brand-text)}
+.fk-f-brand-tint{fill:var(--fk-brand-tint)}.fk-s-brand-tint{stroke:var(--fk-brand-tint)}
+.fk-f-canvas{fill:var(--fk-canvas)}.fk-s-canvas{stroke:var(--fk-canvas)}
+.fk-f-card{fill:var(--fk-card)}.fk-s-card{stroke:var(--fk-card)}
+.fk-f-frame{fill:var(--fk-frame)}.fk-s-frame{stroke:var(--fk-frame)}
+.fk-f-hair{fill:var(--fk-hair)}.fk-s-hair{stroke:var(--fk-hair)}
+.fk-f-ink{fill:var(--fk-ink)}.fk-s-ink{stroke:var(--fk-ink)}
+.fk-f-ink2{fill:var(--fk-ink2)}.fk-s-ink2{stroke:var(--fk-ink2)}
+.fk-f-line{fill:var(--fk-line)}.fk-s-line{stroke:var(--fk-line)}
+.fk-f-muted{fill:var(--fk-muted)}.fk-s-muted{stroke:var(--fk-muted)}
+.fk-f-rail{fill:var(--fk-rail)}.fk-s-rail{stroke:var(--fk-rail)}
+.fk-f-teal-soft{fill:var(--fk-teal-soft)}.fk-s-teal-soft{stroke:var(--fk-teal-soft)}
+.fk-f-teal-strong{fill:var(--fk-teal-strong)}.fk-s-teal-strong{stroke:var(--fk-teal-strong)}
+.fk-f-teal-text{fill:var(--fk-teal-text)}.fk-s-teal-text{stroke:var(--fk-teal-text)}
+.fk-f-teal-tint{fill:var(--fk-teal-tint)}.fk-s-teal-tint{stroke:var(--fk-teal-tint)}
+@media (forced-colors:active){.fk text{fill:CanvasText}.fk rect,.fk circle{fill:Canvas;stroke:CanvasText}.fk path{stroke:CanvasText}.fk marker path{fill:CanvasText;stroke:none}}
+</style>
+<defs><marker id="org-map-arrow-rail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fk-f-rail"/></marker></defs>
+<rect x="0.5" y="0.5" width="1107" height="795" rx="16" class="fk-f-canvas fk-s-frame"/>
+<text x="32" y="44" font-size="12.5" font-weight="700" letter-spacing="1.2" class="fk-f-brand-text">ORG MAP</text>
+<text x="32" y="77.3" font-size="26" font-weight="700" class="fk-f-ink">The enterprise and its organizations</text>
+<text x="32" y="103.8" font-size="15" class="fk-f-muted">One enterprise sets the shared rules. The platform organization serves the three product organizations.</text>
+<rect x="32" y="119.8" width="1044" height="1" class="fk-f-hair"/>
+<path d="M312 248.8 L312 256.9 Q312 264.9 304 264.9 L98 264.9 Q90 264.9 90 272.9 L90 519.9 Q90 527.9 98 527.9 L304 527.9 Q312 527.9 312 535.9 L312 605.8" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#org-map-arrow-rail)" class="fk-s-rail"/>
+<path d="M379.3 248.8 L379.3 286.5 Q379.3 294.5 371.3 294.5 L254 294.5 Q246 294.5 246 302.5 L246 369.8" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#org-map-arrow-rail)" class="fk-s-rail"/>
+<path d="M446.7 248.8 L446.7 316.1 Q446.7 324.1 454.7 324.1 L573 324.1 Q581 324.1 581 332.1 L581 379.8" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#org-map-arrow-rail)" class="fk-s-rail"/>
+<path d="M514 248.8 L514 345.7 Q514 353.7 522 353.7 L895 353.7 Q903 353.7 903 361.7 L903 369.8" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#org-map-arrow-rail)" class="fk-s-rail"/>
+<path d="M246 484.8 L246 496.4 Q246 504.4 254 504.4 L371.3 504.4 Q379.3 504.4 379.3 512.4 L379.3 605.8" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#org-map-arrow-rail)" class="fk-s-rail"/>
+<path d="M581 475.8 L581 543.5 Q581 551.5 573 551.5 L454.7 551.5 Q446.7 551.5 446.7 559.5 L446.7 605.8" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#org-map-arrow-rail)" class="fk-s-rail"/>
+<path d="M903 484.8 L903 578.2 Q903 586.2 895 586.2 L522 586.2 Q514 586.2 514 594.2 L514 605.8" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#org-map-arrow-rail)" class="fk-s-rail"/>
+<rect x="298" y="137.8" width="230" height="107" rx="10" stroke-width="1.4" class="fk-f-brand-tint fk-s-brand-strong"/>
+<rect x="298" y="145.8" width="4" height="91" rx="2" class="fk-f-brand-strong"/>
+<rect x="298" y="609.8" width="230" height="125" rx="10" stroke-width="1.4" class="fk-f-teal-tint fk-s-teal-strong"/>
+<rect x="298" y="617.8" width="4" height="109" rx="2" class="fk-f-teal-strong"/>
+<rect x="118" y="373.8" width="256" height="107" rx="10" stroke-width="1" class="fk-f-card fk-s-line"/>
+<rect x="118" y="381.8" width="4" height="91" rx="2" class="fk-f-blue-strong"/>
+<rect x="430" y="383.8" width="302" height="88" rx="10" stroke-width="1" class="fk-f-card fk-s-line"/>
+<rect x="430" y="391.8" width="4" height="72" rx="2" class="fk-f-blue-strong"/>
+<rect x="788" y="373.8" width="230" height="107" rx="10" stroke-width="1" class="fk-f-card fk-s-line"/>
+<rect x="788" y="381.8" width="4" height="91" rx="2" class="fk-f-blue-strong"/>
+<text x="318" y="164.6" font-size="15" font-weight="700" class="fk-f-brand-text">Kokeb Labs enterprise</text>
+<text x="318" y="189.4" font-size="13" class="fk-f-ink2">policies</text>
+<text x="318" y="208.2" font-size="13" class="fk-f-ink2">rulesets</text>
+<text x="318" y="227.1" font-size="13" class="fk-f-ink2">Actions policy</text>
+<text x="318" y="636.5" font-size="15" font-weight="700" class="fk-f-teal-text">kokeb-labs</text>
+<text x="318" y="661.4" font-size="13" class="fk-f-ink2">handbook</text>
+<text x="318" y="680.2" font-size="13" class="fk-f-ink2">ci-tools</text>
+<text x="318" y="699.1" font-size="13" class="fk-f-ink2">templates</text>
+<text x="318" y="718" font-size="13" class="fk-f-ink2">portal</text>
+<rect x="451.1" y="619.8" width="66.9" height="21.5" rx="10.8" stroke-width="1" class="fk-f-teal-tint fk-s-teal-soft"/>
+<text x="459.1" y="634.2" font-size="11.5" font-weight="700" class="fk-f-teal-text">platform</text>
+<text x="138" y="400.6" font-size="15" font-weight="700" class="fk-f-ink">kokeb-labs-drivers</text>
+<text x="138" y="425.4" font-size="13" class="fk-f-ink2">chip drivers</text>
+<text x="138" y="444.3" font-size="13" class="fk-f-ink2">ports</text>
+<text x="138" y="463.1" font-size="13" class="fk-f-ink2">BSPs</text>
+<rect x="301" y="383.8" width="63" height="21.5" rx="10.8" stroke-width="1" class="fk-f-blue-tint fk-s-blue-soft"/>
+<text x="309" y="398.2" font-size="11.5" font-weight="700" class="fk-f-blue-text">product</text>
+<text x="450" y="410.6" font-size="15" font-weight="700" class="fk-f-ink">kokeb-labs-open-boards</text>
+<text x="450" y="435.4" font-size="13" class="fk-f-ink2">boards</text>
+<text x="450" y="454.3" font-size="13" class="fk-f-ink2">KiCad libraries</text>
+<rect x="659" y="393.8" width="63" height="21.5" rx="10.8" stroke-width="1" class="fk-f-blue-tint fk-s-blue-soft"/>
+<text x="667" y="408.2" font-size="11.5" font-weight="700" class="fk-f-blue-text">product</text>
+<text x="808" y="400.6" font-size="15" font-weight="700" class="fk-f-ink">kokeb-labs-hil</text>
+<text x="808" y="425.4" font-size="13" class="fk-f-ink2">HIL stations</text>
+<text x="808" y="444.3" font-size="13" class="fk-f-ink2">Deck</text>
+<text x="808" y="463.1" font-size="13" class="fk-f-ink2">depot</text>
+<rect x="945" y="383.8" width="63" height="21.5" rx="10.8" stroke-width="1" class="fk-f-blue-tint fk-s-blue-soft"/>
+<text x="953" y="398.2" font-size="11.5" font-weight="700" class="fk-f-blue-text">product</text>
+<rect x="180" y="254.9" width="42.1" height="20" rx="10" class="fk-f-canvas"/>
+<text x="201" y="269.2" font-size="12" font-weight="500" text-anchor="middle" class="fk-f-muted">rules</text>
+<rect x="291.6" y="284.5" width="42.1" height="20" rx="10" class="fk-f-canvas"/>
+<text x="312.7" y="298.8" font-size="12" font-weight="500" text-anchor="middle" class="fk-f-muted">rules</text>
+<rect x="492.8" y="314.1" width="42.1" height="20" rx="10" class="fk-f-canvas"/>
+<text x="513.8" y="328.4" font-size="12" font-weight="500" text-anchor="middle" class="fk-f-muted">rules</text>
+<rect x="687.5" y="343.7" width="42.1" height="20" rx="10" class="fk-f-canvas"/>
+<text x="708.5" y="358" font-size="12" font-weight="500" text-anchor="middle" class="fk-f-muted">rules</text>
+<rect x="255.5" y="494.4" width="114.4" height="20" rx="10" class="fk-f-canvas"/>
+<text x="312.7" y="508.7" font-size="12" font-weight="500" text-anchor="middle" class="fk-f-muted">CI and templates</text>
+<rect x="456.7" y="541.5" width="114.4" height="20" rx="10" class="fk-f-canvas"/>
+<text x="513.8" y="555.8" font-size="12" font-weight="500" text-anchor="middle" class="fk-f-muted">CI and templates</text>
+<rect x="651" y="576.2" width="115" height="20" rx="10" class="fk-f-canvas"/>
+<text x="708.5" y="590.6" font-size="12" font-weight="500" text-anchor="middle" class="fk-f-muted">CI and handbook</text>
+<rect x="32" y="750.2" width="14" height="14" rx="4" stroke-width="1.4" class="fk-f-brand-tint fk-s-brand-strong"/>
+<text x="54" y="761.8" font-size="12.5" class="fk-f-muted">enterprise</text>
+<rect x="141.6" y="750.2" width="14" height="14" rx="4" stroke-width="1.4" class="fk-f-teal-tint fk-s-teal-strong"/>
+<text x="163.6" y="761.8" font-size="12.5" class="fk-f-muted">platform</text>
+<rect x="240.2" y="750.2" width="14" height="14" rx="4" stroke-width="1.4" class="fk-f-blue-tint fk-s-blue-strong"/>
+<text x="262.2" y="761.8" font-size="12.5" class="fk-f-muted">product</text>
+<path d="M335.1 756.4L365.1 756.4" fill="none" stroke-width="1.6" marker-end="url(#org-map-arrow-rail)" class="fk-s-rail"/>
+<text x="379.1" y="761.8" font-size="12.5" class="fk-f-muted">sets rules</text>
+<path d="M463.6 756.4L493.6 756.4" fill="none" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#org-map-arrow-rail)" class="fk-s-rail"/>
+<text x="507.6" y="761.8" font-size="12.5" class="fk-f-muted">uses</text>
+</svg>

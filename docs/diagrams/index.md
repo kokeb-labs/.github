@@ -22,3 +22,21 @@ Hardware description: [`docs/model/board-trace.graph.yml`](../model/board-trace.
 Drawn from:
 
 - [`docs/model/board-trace.graph.yml`](../model/board-trace.graph.yml)
+
+## The enterprise and its organizations
+
+<!-- figure: org-map -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="org-map.dark.svg">
+  <img src="org-map.svg"
+    alt="The Kokeb Labs enterprise holds the platform organization kokeb-labs and three product
+    organizations, kokeb-labs-drivers, kokeb-labs-open-boards and kokeb-labs-hil, which all use the
+    platform's CI, templates and handbook.">
+</picture>
+<!-- /figure -->
+
+Hardware description: [`docs/model/org-map.graph.yml`](../model/org-map.graph.yml)
+
+Drawn from:
+
+- [`docs/model/org-map.graph.yml`](../model/org-map.graph.yml)
