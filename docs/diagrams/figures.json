@@ -15,5 +15,22 @@
     "adaptive": true,
     "twin": false,
     "font": ""
+  },
+  "org-map": {
+    "title": "The enterprise and its organizations",
+    "alt": "The Kokeb Labs enterprise holds the platform organization kokeb-labs and three product organizations, kokeb-labs-drivers, kokeb-labs-open-boards and kokeb-labs-hil, which all use the platform's CI, templates and handbook.",
+    "description": "The Kokeb Labs enterprise sits on top and sets the shared policies, rulesets and Actions policy for every organization. Below it, the platform organization kokeb-labs holds the handbook, ci-tools, the repository templates, the default .github files and the portal. The three product organizations are kokeb-labs-drivers for chip drivers and ports, kokeb-labs-open-boards for boards and KiCad libraries, and kokeb-labs-hil for the HIL stations. Each product organization calls the reusable workflows in ci-tools, starts repositories from the platform templates and follows the handbook.",
+    "profile": "detail",
+    "width": 1108,
+    "source": "docs/model/org-map.graph.yml",
+    "sources": [
+      "docs/model/org-map.graph.yml"
+    ],
+    "kind": "graph",
+    "palette": 2,
+    "print": "landscape",
+    "adaptive": true,
+    "twin": false,
+    "font": ""
   }
 }

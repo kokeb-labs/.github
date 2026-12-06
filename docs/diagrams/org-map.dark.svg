@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1108" height="796" viewBox="0 0 1108 796" role="img" aria-labelledby="org-map-title org-map-desc" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="org-map-title">The enterprise and its organizations</title>
+<desc id="org-map-desc">The Kokeb Labs enterprise holds the platform organization kokeb-labs and three product organizations, kokeb-labs-drivers, kokeb-labs-open-boards and kokeb-labs-hil, which all use the platform's CI, templates and handbook.</desc>
+<defs><marker id="org-map-arrow-rail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6C7889"/></marker></defs>
+<rect x="0.5" y="0.5" width="1107" height="795" rx="16" fill="#0E131A" stroke="#283241"/>
+<text x="32" y="44" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#F8D27A">ORG MAP</text>
+<text x="32" y="77.3" font-size="26" font-weight="700" fill="#E8EDF3">The enterprise and its organizations</text>
+<text x="32" y="103.8" font-size="15" fill="#9AA6B5">One enterprise sets the shared rules. The platform organization serves the three product organizations.</text>
+<rect x="32" y="119.8" width="1044" height="1" fill="#252F3C"/>
+<path d="M312 248.8 L312 256.9 Q312 264.9 304 264.9 L98 264.9 Q90 264.9 90 272.9 L90 519.9 Q90 527.9 98 527.9 L304 527.9 Q312 527.9 312 535.9 L312 605.8" fill="none" stroke="#6C7889" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#org-map-arrow-rail)"/>
+<path d="M379.3 248.8 L379.3 286.5 Q379.3 294.5 371.3 294.5 L254 294.5 Q246 294.5 246 302.5 L246 369.8" fill="none" stroke="#6C7889" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#org-map-arrow-rail)"/>
+<path d="M446.7 248.8 L446.7 316.1 Q446.7 324.1 454.7 324.1 L573 324.1 Q581 324.1 581 332.1 L581 379.8" fill="none" stroke="#6C7889" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#org-map-arrow-rail)"/>
+<path d="M514 248.8 L514 345.7 Q514 353.7 522 353.7 L895 353.7 Q903 353.7 903 361.7 L903 369.8" fill="none" stroke="#6C7889" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#org-map-arrow-rail)"/>
+<path d="M246 484.8 L246 496.4 Q246 504.4 254 504.4 L371.3 504.4 Q379.3 504.4 379.3 512.4 L379.3 605.8" fill="none" stroke="#6C7889" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#org-map-arrow-rail)"/>
+<path d="M581 475.8 L581 543.5 Q581 551.5 573 551.5 L454.7 551.5 Q446.7 551.5 446.7 559.5 L446.7 605.8" fill="none" stroke="#6C7889" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#org-map-arrow-rail)"/>
+<path d="M903 484.8 L903 578.2 Q903 586.2 895 586.2 L522 586.2 Q514 586.2 514 594.2 L514 605.8" fill="none" stroke="#6C7889" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#org-map-arrow-rail)"/>
+<rect x="298" y="137.8" width="230" height="107" rx="10" fill="#2A2113" stroke="#F4B942" stroke-width="1.4"/>
+<rect x="298" y="145.8" width="4" height="91" rx="2" fill="#F4B942"/>
+<rect x="298" y="609.8" width="230" height="125" rx="10" fill="#0F2A28" stroke="#2BB3A3" stroke-width="1.4"/>
+<rect x="298" y="617.8" width="4" height="109" rx="2" fill="#2BB3A3"/>
+<rect x="118" y="373.8" width="256" height="107" rx="10" fill="#151C26" stroke="#6C7889" stroke-width="1"/>
+<rect x="118" y="381.8" width="4" height="91" rx="2" fill="#60A5FA"/>
+<rect x="430" y="383.8" width="302" height="88" rx="10" fill="#151C26" stroke="#6C7889" stroke-width="1"/>
+<rect x="430" y="391.8" width="4" height="72" rx="2" fill="#60A5FA"/>
+<rect x="788" y="373.8" width="230" height="107" rx="10" fill="#151C26" stroke="#6C7889" stroke-width="1"/>
+<rect x="788" y="381.8" width="4" height="91" rx="2" fill="#60A5FA"/>
+<text x="318" y="164.6" font-size="15" font-weight="700" fill="#F8D27A">Kokeb Labs enterprise</text>
+<text x="318" y="189.4" font-size="13" fill="#D2DAE4">policies</text>
+<text x="318" y="208.2" font-size="13" fill="#D2DAE4">rulesets</text>
+<text x="318" y="227.1" font-size="13" fill="#D2DAE4">Actions policy</text>
+<text x="318" y="636.5" font-size="15" font-weight="700" fill="#A7F3E6">kokeb-labs</text>
+<text x="318" y="661.4" font-size="13" fill="#D2DAE4">handbook</text>
+<text x="318" y="680.2" font-size="13" fill="#D2DAE4">ci-tools</text>
+<text x="318" y="699.1" font-size="13" fill="#D2DAE4">templates</text>
+<text x="318" y="718" font-size="13" fill="#D2DAE4">portal</text>
+<rect x="451.1" y="619.8" width="66.9" height="21.5" rx="10.8" fill="#0F2A28" stroke="#215A54" stroke-width="1"/>
+<text x="459.1" y="634.2" font-size="11.5" font-weight="700" fill="#A7F3E6">platform</text>
+<text x="138" y="400.6" font-size="15" font-weight="700" fill="#E8EDF3">kokeb-labs-drivers</text>
+<text x="138" y="425.4" font-size="13" fill="#D2DAE4">chip drivers</text>
+<text x="138" y="444.3" font-size="13" fill="#D2DAE4">ports</text>
+<text x="138" y="463.1" font-size="13" fill="#D2DAE4">BSPs</text>
+<rect x="301" y="383.8" width="63" height="21.5" rx="10.8" fill="#13233A" stroke="#2B4C78" stroke-width="1"/>
+<text x="309" y="398.2" font-size="11.5" font-weight="700" fill="#BFDBFE">product</text>
+<text x="450" y="410.6" font-size="15" font-weight="700" fill="#E8EDF3">kokeb-labs-open-boards</text>
+<text x="450" y="435.4" font-size="13" fill="#D2DAE4">boards</text>
+<text x="450" y="454.3" font-size="13" fill="#D2DAE4">KiCad libraries</text>
+<rect x="659" y="393.8" width="63" height="21.5" rx="10.8" fill="#13233A" stroke="#2B4C78" stroke-width="1"/>
+<text x="667" y="408.2" font-size="11.5" font-weight="700" fill="#BFDBFE">product</text>
+<text x="808" y="400.6" font-size="15" font-weight="700" fill="#E8EDF3">kokeb-labs-hil</text>
+<text x="808" y="425.4" font-size="13" fill="#D2DAE4">HIL stations</text>
+<text x="808" y="444.3" font-size="13" fill="#D2DAE4">Deck</text>
+<text x="808" y="463.1" font-size="13" fill="#D2DAE4">depot</text>
+<rect x="945" y="383.8" width="63" height="21.5" rx="10.8" fill="#13233A" stroke="#2B4C78" stroke-width="1"/>
+<text x="953" y="398.2" font-size="11.5" font-weight="700" fill="#BFDBFE">product</text>
+<rect x="180" y="254.9" width="42.1" height="20" rx="10" fill="#0E131A"/>
+<text x="201" y="269.2" font-size="12" font-weight="500" text-anchor="middle" fill="#9AA6B5">rules</text>
+<rect x="291.6" y="284.5" width="42.1" height="20" rx="10" fill="#0E131A"/>
+<text x="312.7" y="298.8" font-size="12" font-weight="500" text-anchor="middle" fill="#9AA6B5">rules</text>
+<rect x="492.8" y="314.1" width="42.1" height="20" rx="10" fill="#0E131A"/>
+<text x="513.8" y="328.4" font-size="12" font-weight="500" text-anchor="middle" fill="#9AA6B5">rules</text>
+<rect x="687.5" y="343.7" width="42.1" height="20" rx="10" fill="#0E131A"/>
+<text x="708.5" y="358" font-size="12" font-weight="500" text-anchor="middle" fill="#9AA6B5">rules</text>
+<rect x="255.5" y="494.4" width="114.4" height="20" rx="10" fill="#0E131A"/>
+<text x="312.7" y="508.7" font-size="12" font-weight="500" text-anchor="middle" fill="#9AA6B5">CI and templates</text>
+<rect x="456.7" y="541.5" width="114.4" height="20" rx="10" fill="#0E131A"/>
+<text x="513.8" y="555.8" font-size="12" font-weight="500" text-anchor="middle" fill="#9AA6B5">CI and templates</text>
+<rect x="651" y="576.2" width="115" height="20" rx="10" fill="#0E131A"/>
+<text x="708.5" y="590.6" font-size="12" font-weight="500" text-anchor="middle" fill="#9AA6B5">CI and handbook</text>
+<rect x="32" y="750.2" width="14" height="14" rx="4" fill="#2A2113" stroke="#F4B942" stroke-width="1.4"/>
+<text x="54" y="761.8" font-size="12.5" fill="#9AA6B5">enterprise</text>
+<rect x="141.6" y="750.2" width="14" height="14" rx="4" fill="#0F2A28" stroke="#2BB3A3" stroke-width="1.4"/>
+<text x="163.6" y="761.8" font-size="12.5" fill="#9AA6B5">platform</text>
+<rect x="240.2" y="750.2" width="14" height="14" rx="4" fill="#13233A" stroke="#60A5FA" stroke-width="1.4"/>
+<text x="262.2" y="761.8" font-size="12.5" fill="#9AA6B5">product</text>
+<path d="M335.1 756.4L365.1 756.4" fill="none" stroke="#6C7889" stroke-width="1.6" marker-end="url(#org-map-arrow-rail)"/>
+<text x="379.1" y="761.8" font-size="12.5" fill="#9AA6B5">sets rules</text>
+<path d="M463.6 756.4L493.6 756.4" fill="none" stroke="#6C7889" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#org-map-arrow-rail)"/>
+<text x="507.6" y="761.8" font-size="12.5" fill="#9AA6B5">uses</text>
+</svg>
