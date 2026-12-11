@@ -1,5 +1,5 @@
 {
-  "_comment": "One entry per organization: its profile (the organization page fields), the extra Actions patterns it allows besides its own repositories, and one entry per repository. kind: meta | tooling | template | driver | core | hal | docs | board | library. required_checks overrides policy.default_required_checks; [] means no required check yet.",
+  "_comment": "One entry per organization: its profile (the organization page fields), the extra Actions patterns it allows besides its own repositories, and one entry per repository. kind: meta | tooling | template | driver | core | hal | docs | board | library | software. required_checks overrides policy.default_required_checks; [] means no required check yet.",
   "orgs": {
     "kokeb-labs": {
       "profile": {
@@ -868,6 +868,49 @@
           "required_checks": [
             "gate"
           ]
+        }
+      }
+    },
+    "kokeb-labs-robotics": {
+      "_pending": "DRAFT. The name is a placeholder: the owner decides it (ADR-0027). Do not merge, and do not run kokeb_org.py, until the organization exists inside the kokeb-labs enterprise; a declared organization that is not on GitHub makes the script fail on orgs/<name>.",
+      "profile": {
+        "name": "Kokeb Labs Robotics",
+        "description": "Tools to design, simulate and train robots: CAD to simulation, simulation preparation, robot assets and models.",
+        "blog": "https://kokeb-labs.github.io",
+        "email": "kokeblabs@gmail.com",
+        "billing_email": "kokeblabs@gmail.com"
+      },
+      "actions_patterns": [
+        "kokeb-labs/*"
+      ],
+      "repos": {
+        ".github": {
+          "kind": "meta",
+          "description": "Kokeb Labs Robotics organization profile, community files, issue and pull request templates.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "community"
+          ],
+          "homepage": "",
+          "discussions": true,
+          "required_checks": [
+            "gate"
+          ]
+        },
+        "sw2sim": {
+          "kind": "software",
+          "description": "Export SOLIDWORKS robots to simulation: a graph-based CAD add-in and a MuJoCo, URDF and USD export pipeline.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "solidworks",
+            "simulation",
+            "mujoco",
+            "urdf"
+          ],
+          "homepage": "",
+          "required_checks": []
         }
       }
     }
