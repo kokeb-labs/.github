@@ -1,6 +1,6 @@
 # Organization settings
 
-These apply to all three organizations, `kokeb-labs`, `kokeb-labs-drivers` and `kokeb-labs-open-boards`, at
+These apply to all three organizations, `kokeb-labs`, `kokeb-labs-drivers` and `kokeb-labs-boards`, at
 `https://github.com/organizations/<org>/settings`. They protect each organization as a whole. `kokeb_org.py` sets
 what the API allows: the profile fields, base permission, repository and Pages creation, forking, web sign-off, the
 default code security configuration and the Actions policy. The rest is done once by an owner in the UI and is
@@ -88,7 +88,7 @@ The rows without **UI** come from `policy.json` (`org_settings`).
 - [ ] **UI:** **Discussions:** enable organization discussions with `.github` as the source repository
       (Settings > Discussions; the API can't). `kokeb_org.py` turns Discussions on in each `.github` repository,
       which gives the categories Announcements (maintainers only), General, Ideas, Polls, Q&A and Show and tell.
-      `kokeb-labs-drivers/.github` and `kokeb-labs-open-boards/.github` have a form for each in
+      `kokeb-labs-drivers/.github` and `kokeb-labs-boards/.github` have a form for each in
       `.github/DISCUSSION_TEMPLATE/`.
 - [ ] **Sponsors:** later, once there's something to fund.
 

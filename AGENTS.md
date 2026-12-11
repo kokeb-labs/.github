@@ -13,7 +13,7 @@ Agents working here or in any Kokeb Labs repository follow the handbook's
 - `standards/`: a pointer to the handbook and the org checklists (new organization, new repository). A change to
   the standard is a pull request to `kokeb-labs/handbook`, never a page here.
 - `org/`: settings, security, rulesets and labels as code, for `kokeb-labs`, `kokeb-labs-drivers` and
-  `kokeb-labs-open-boards`. Agents may run `org/kokeb_org.py` without `--apply` to show the plan; only an
+  `kokeb-labs-boards`. Agents may run `org/kokeb_org.py` without `--apply` to show the plan; only an
   organization owner runs it with `--apply`.
 - `brand/`: the logo generator. Regenerate the assets with `python3 brand/generate.py`; never edit generated files
   by hand.

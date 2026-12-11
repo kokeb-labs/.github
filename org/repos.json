@@ -1,5 +1,5 @@
 {
-  "_comment": "One entry per organization: its profile (the organization page fields), the extra Actions patterns it allows besides its own repositories, and one entry per repository. kind: meta | tooling | template | driver | core | hal | docs | board | library. required_checks overrides policy.default_required_checks; [] means no required check yet.",
+  "_comment": "One entry per organization: its profile (the organization page fields), the extra Actions patterns it allows besides its own repositories, and one entry per repository. kind: meta | tooling | template | driver | core | hal | docs | board | library | software | robot | assets. required_checks overrides policy.default_required_checks; [] means no required check yet.",
   "orgs": {
     "kokeb-labs": {
       "profile": {
@@ -764,9 +764,9 @@
         }
       }
     },
-    "kokeb-labs-open-boards": {
+    "kokeb-labs-boards": {
       "profile": {
-        "name": "Kokeb Labs Open Boards",
+        "name": "Kokeb Labs Boards",
         "description": "Open KiCad development boards built around the Kokeb Labs drivers: traced from requirements to test results.",
         "blog": "https://kokeb-labs.github.io",
         "email": "kokeblabs@gmail.com",
@@ -778,7 +778,7 @@
       "repos": {
         ".github": {
           "kind": "meta",
-          "description": "Kokeb Labs Open Boards organization profile, community files, issue and pull request templates.",
+          "description": "Kokeb Labs Boards organization profile, community files, issue and pull request templates.",
           "topics": [
             "kokeb-labs",
             "boards",
@@ -868,6 +868,99 @@
           "required_checks": [
             "gate"
           ]
+        }
+      }
+    },
+    "kokeb-labs-robotics": {
+      "profile": {
+        "name": "Kokeb Labs Robotics",
+        "description": "Tools to design, simulate and train robots: CAD to simulation, simulation preparation, robot assets and models.",
+        "blog": "https://kokeb-labs.github.io",
+        "email": "kokeblabs@gmail.com",
+        "billing_email": "kokeblabs@gmail.com"
+      },
+      "actions_patterns": [
+        "kokeb-labs/*"
+      ],
+      "repos": {
+        ".github": {
+          "kind": "meta",
+          "description": "Kokeb Labs Robotics organization profile, community files, issue and pull request templates.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "community"
+          ],
+          "homepage": "",
+          "discussions": true,
+          "required_checks": []
+        },
+        "app-sw2sim": {
+          "kind": "software",
+          "description": "Export SOLIDWORKS robots to simulation: a graph-based CAD add-in and a MuJoCo, URDF and USD export pipeline.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "solidworks",
+            "simulation",
+            "mujoco",
+            "urdf"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "app-sim-prep-studio": {
+          "kind": "software",
+          "description": "Make a robot simulation-ready: collision geometry, clearances, motors, reach and policy training.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "simulation",
+            "mujoco",
+            "reinforcement-learning"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "app-arm-studio": {
+          "kind": "software",
+          "description": "Multi-arm robot app: sequences, simulation, camera feedback and live control for Dobot Magician, ArmPi Mini and more.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "robot-arm",
+            "ros2",
+            "mujoco",
+            "tauri"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "robot-assets": {
+          "kind": "assets",
+          "description": "Versioned collection of robot models (URDF, MJCF, USD, meshes) that apps pin as a submodule.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "urdf",
+            "mujoco",
+            "usd"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "robot-eskista": {
+          "kind": "robot",
+          "description": "The Eskista humanoid: CAD, models, electronics and bill of materials.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "humanoid",
+            "cad",
+            "urdf"
+          ],
+          "homepage": "",
+          "required_checks": []
         }
       }
     }
