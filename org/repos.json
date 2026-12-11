@@ -1,5 +1,5 @@
 {
-  "_comment": "One entry per organization: its profile (the organization page fields), the extra Actions patterns it allows besides its own repositories, and one entry per repository. kind: meta | tooling | template | driver | core | hal | docs | board | library | software. required_checks overrides policy.default_required_checks; [] means no required check yet.",
+  "_comment": "One entry per organization: its profile (the organization page fields), the extra Actions patterns it allows besides its own repositories, and one entry per repository. kind: meta | tooling | template | driver | core | hal | docs | board | library | software | robot | assets. required_checks overrides policy.default_required_checks; [] means no required check yet.",
   "orgs": {
     "kokeb-labs": {
       "profile": {
@@ -872,7 +872,7 @@
       }
     },
     "kokeb-labs-robotics": {
-      "_pending": "DRAFT. The name is a placeholder: the owner decides it (ADR-0027). Do not merge, and do not run kokeb_org.py, until the organization exists inside the kokeb-labs enterprise; a declared organization that is not on GitHub makes the script fail on orgs/<name>.",
+      "_pending": "DRAFT. The org name and every repository name are proposals the owner has not confirmed (ADR-0027, ADR-0028). Do not merge, and do not run kokeb_org.py, until the organization exists inside the kokeb-labs enterprise and each repository has been created; a declared organization that is not on GitHub makes the script fail on orgs/<name>.",
       "profile": {
         "name": "Kokeb Labs Robotics",
         "description": "Tools to design, simulate and train robots: CAD to simulation, simulation preparation, robot assets and models.",
@@ -898,7 +898,7 @@
             "gate"
           ]
         },
-        "sw2sim": {
+        "app-sw2sim": {
           "kind": "software",
           "description": "Export SOLIDWORKS robots to simulation: a graph-based CAD add-in and a MuJoCo, URDF and USD export pipeline.",
           "topics": [
@@ -908,6 +908,70 @@
             "simulation",
             "mujoco",
             "urdf"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "app-sim-prep-studio": {
+          "kind": "software",
+          "description": "Make a robot simulation-ready: collision geometry, clearances, motors, reach and policy training.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "simulation",
+            "mujoco",
+            "reinforcement-learning"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "app-magician-lab": {
+          "kind": "software",
+          "description": "Host-side bench platform for Dobot Magician: protocol execution, sensor orchestration and sequence authoring, with a 3D operator UI.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "dobot",
+            "ros2",
+            "tauri"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "robot-assets": {
+          "kind": "assets",
+          "description": "Versioned collection of robot models (URDF, MJCF, USD, meshes) that apps pin as a submodule.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "urdf",
+            "mujoco",
+            "usd"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "robot-eskista": {
+          "kind": "robot",
+          "description": "The Eskista humanoid: CAD, models, electronics and bill of materials.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "humanoid",
+            "cad",
+            "urdf"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "robot-armpi-mini": {
+          "kind": "robot",
+          "description": "ArmPi Mini robot arm on a Raspberry Pi: redesign with its own CAD, models and software.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "robot-arm",
+            "raspberry-pi"
           ],
           "homepage": "",
           "required_checks": []
