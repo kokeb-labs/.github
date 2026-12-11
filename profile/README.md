@@ -44,7 +44,7 @@ Three organisations, every public repository MIT licensed.
 | This organisation | [`handbook`](https://github.com/kokeb-labs/handbook) | Every rule for C, C++, CMake, docs, CI and agents, each with the check that verifies it | Ready |
 | This organisation | [`espidf-tools`](https://github.com/kokeb-labs/espidf-tools) | Build, flash and monitor every app of an ESP-IDF project from one `app_config.yml` | v1 |
 | This organisation | [`board-template`](https://github.com/kokeb-labs/board-template) | Start a new board: record, requirements trace, checks and CI | Version 0 |
-| [kokeb-labs-open-boards](https://github.com/kokeb-labs-open-boards) | [`board-bmp581-breakout`](https://github.com/kokeb-labs-open-boards/board-bmp581-breakout), [`kokeb-libs`](https://github.com/kokeb-labs-open-boards/kokeb-libs), [`kokeb-blocks`](https://github.com/kokeb-labs-open-boards/kokeb-blocks) | The first board, the KiCad parts library and the circuit blocks boards are made from | Concept |
+| [kokeb-labs-boards](https://github.com/kokeb-labs-boards) | [`board-bmp581-breakout`](https://github.com/kokeb-labs-boards/board-bmp581-breakout), [`kokeb-libs`](https://github.com/kokeb-labs-boards/kokeb-libs), [`kokeb-blocks`](https://github.com/kokeb-labs-boards/kokeb-blocks) | The first board, the KiCad parts library and the circuit blocks boards are made from | Concept |
 | Not public yet | `kb-core` and the ESP32 and STM32 ports | The framework that joins drivers to interfaces, handlers and an RTOS layer, and the ports that implement the bus hooks | In development |
 
 The [portal](https://kokeb-labs.github.io/projects/) lists every driver with its chip and bus.

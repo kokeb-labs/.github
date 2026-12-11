@@ -764,9 +764,9 @@
         }
       }
     },
-    "kokeb-labs-open-boards": {
+    "kokeb-labs-boards": {
       "profile": {
-        "name": "Kokeb Labs Open Boards",
+        "name": "Kokeb Labs Boards",
         "description": "Open KiCad development boards built around the Kokeb Labs drivers: traced from requirements to test results.",
         "blog": "https://kokeb-labs.github.io",
         "email": "kokeblabs@gmail.com",
@@ -778,7 +778,7 @@
       "repos": {
         ".github": {
           "kind": "meta",
-          "description": "Kokeb Labs Open Boards organization profile, community files, issue and pull request templates.",
+          "description": "Kokeb Labs Boards organization profile, community files, issue and pull request templates.",
           "topics": [
             "kokeb-labs",
             "boards",
@@ -872,7 +872,6 @@
       }
     },
     "kokeb-labs-robotics": {
-      "_pending": "DRAFT. The org name and every repository name are proposals the owner has not confirmed (ADR-0027, ADR-0028). Do not merge, and do not run kokeb_org.py, until the organization exists inside the kokeb-labs enterprise and each repository has been created; a declared organization that is not on GitHub makes the script fail on orgs/<name>.",
       "profile": {
         "name": "Kokeb Labs Robotics",
         "description": "Tools to design, simulate and train robots: CAD to simulation, simulation preparation, robot assets and models.",
@@ -894,9 +893,7 @@
           ],
           "homepage": "",
           "discussions": true,
-          "required_checks": [
-            "gate"
-          ]
+          "required_checks": []
         },
         "app-sw2sim": {
           "kind": "software",
@@ -925,14 +922,15 @@
           "homepage": "",
           "required_checks": []
         },
-        "app-magician-lab": {
+        "app-arm-studio": {
           "kind": "software",
-          "description": "Host-side bench platform for Dobot Magician: protocol execution, sensor orchestration and sequence authoring, with a 3D operator UI.",
+          "description": "Multi-arm robot app: sequences, simulation, camera feedback and live control for Dobot Magician, ArmPi Mini and more.",
           "topics": [
             "kokeb-labs",
             "robotics",
-            "dobot",
+            "robot-arm",
             "ros2",
+            "mujoco",
             "tauri"
           ],
           "homepage": "",
@@ -960,18 +958,6 @@
             "humanoid",
             "cad",
             "urdf"
-          ],
-          "homepage": "",
-          "required_checks": []
-        },
-        "robot-armpi-mini": {
-          "kind": "robot",
-          "description": "ArmPi Mini robot arm on a Raspberry Pi: redesign with its own CAD, models and software.",
-          "topics": [
-            "kokeb-labs",
-            "robotics",
-            "robot-arm",
-            "raspberry-pi"
           ],
           "homepage": "",
           "required_checks": []
