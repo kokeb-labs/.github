@@ -941,7 +941,7 @@
           ],
           "homepage": "",
           "required_checks": [
-            "gate"
+            "CI gate / gate"
           ]
         },
         "app-arm-studio": {
@@ -957,7 +957,7 @@
           ],
           "homepage": "",
           "required_checks": [
-            "gate"
+            "CI gate / gate"
           ]
         },
         "app-eskista-studio": {
