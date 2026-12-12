@@ -3,7 +3,7 @@
   "default_required_checks": ["CI gate / gate"],
   "github_actions_app_id": 15368,
   "org_settings": {
-    "default_repository_permission": "read",
+    "default_repository_permission": "none",
     "members_can_create_repositories": false,
     "members_can_create_public_repositories": false,
     "members_can_create_private_repositories": false,

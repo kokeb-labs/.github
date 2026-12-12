@@ -47,7 +47,7 @@ The organization is only as safe as its owner accounts.
 
 | Setting | Value | Why |
 | --- | --- | --- |
-| Base permissions | Read | Members see everything; write comes from teams |
+| Base permissions | None (enforced by the enterprise) | Each org has a read-only `members` team on every repository except the few that stay restricted (kokeb-labs/standards-private); write comes from other teams. Set in kokeb-labs/enterprise. |
 | Repository creation | Owners only (members: none, public or private) | Every new repository goes through `repos.json` |
 | Repository forking | Don't allow forks of private repositories | Unreleased work stays inside |
 | Pages creation | Public allowed, private off | Docs sites are public |
