@@ -728,6 +728,22 @@
           ],
           "homepage": ""
         },
+        "driver-mcc-usb-erb24": {
+          "kind": "software",
+          "description": "Python driver and command line for the Measurement Computing USB-ERB24 24-relay board, over uldaq, with a hardware-free test backend.",
+          "topics": [
+            "kokeb-labs",
+            "driver",
+            "python",
+            "host-side",
+            "relay",
+            "usb",
+            "measurement-computing",
+            "uldaq",
+            "kb-driver"
+          ],
+          "homepage": ""
+        },
         "bsp-synapse-micro-h7": {
           "kind": "bsp",
           "description": "Board support package for the Synapse Micro H7 module (STM32H747, Portenta-compatible): CubeMX variants, overlay, devicetree, both cores.",
