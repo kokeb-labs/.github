@@ -893,7 +893,9 @@
           ],
           "homepage": "",
           "discussions": true,
-          "required_checks": []
+          "required_checks": [
+            "gate"
+          ]
         },
         "app-sw2sim": {
           "kind": "software",
@@ -907,7 +909,9 @@
             "urdf"
           ],
           "homepage": "",
-          "required_checks": []
+          "required_checks": [
+            "gate"
+          ]
         },
         "app-sim-prep-studio": {
           "kind": "software",
@@ -920,7 +924,9 @@
             "reinforcement-learning"
           ],
           "homepage": "",
-          "required_checks": []
+          "required_checks": [
+            "gate"
+          ]
         },
         "app-arm-studio": {
           "kind": "software",
@@ -934,7 +940,9 @@
             "tauri"
           ],
           "homepage": "",
-          "required_checks": []
+          "required_checks": [
+            "gate"
+          ]
         },
         "robot-assets": {
           "kind": "assets",
@@ -947,7 +955,9 @@
             "usd"
           ],
           "homepage": "",
-          "required_checks": []
+          "required_checks": [
+            "gate"
+          ]
         },
         "robot-eskista": {
           "kind": "robot",
@@ -960,7 +970,9 @@
             "urdf"
           ],
           "homepage": "",
-          "required_checks": []
+          "required_checks": [
+            "gate"
+          ]
         }
       }
     }
