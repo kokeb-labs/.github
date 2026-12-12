@@ -944,6 +944,22 @@
             "gate"
           ]
         },
+        "app-eskista-studio": {
+          "kind": "software",
+          "description": "ESKISTA Studio: a desktop app for robot models, motion capture, replay and live control.",
+          "topics": [
+            "kokeb-labs",
+            "robotics",
+            "tauri",
+            "react",
+            "urdf",
+            "mujoco"
+          ],
+          "homepage": "",
+          "required_checks": [
+            "gate"
+          ]
+        },
         "robot-assets": {
           "kind": "assets",
           "description": "Versioned collection of robot models (URDF, MJCF, USD, meshes) that apps pin as a submodule.",
