@@ -1,0 +1,34 @@
+{
+  "name": "board-rev-tags",
+  "target": "tag",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": [
+        "refs/tags/rev*",
+        "refs/tags/*/rev*"
+      ],
+      "exclude": []
+    },
+    "repository_name": {
+      "include": [
+        "board-*",
+        "open-boards",
+        "boards-private"
+      ],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {"type": "update"},
+    {"type": "deletion"},
+    {"type": "non_fast_forward"}
+  ],
+  "bypass_actors": [
+    {
+      "actor_id": 1,
+      "actor_type": "OrganizationAdmin",
+      "bypass_mode": "always"
+    }
+  ]
+}

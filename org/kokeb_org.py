@@ -4,9 +4,8 @@ privileges, repository settings, security, Actions policy, rulesets and labels.
 
 Desired state lives next to this file:
   policy.json      settings shared by every organization and repository, review mode, default required checks
-  repos.json       one entry per organization (profile, extra Actions patterns) with one entry per repository:
-                   kind, description, topics, homepage, overrides (`code_scanning: advanced` leaves CodeQL to the
-                   repository's own workflow)
+  repos.json       one entry per organization (profile, extra Actions patterns, org_rulesets) with one entry per repo:
+                   kind, description, topics, homepage, overrides
   labels.json      the label set
   rulesets/*.json  the rulesets (main-review.<mode>.json picks the review mode)
   actions-allowlist.json  both organizations' Actions policy: allowed third-party actions, SHA pinning
@@ -16,7 +15,7 @@ Default is a dry run over every organization in repos.json that prints what woul
 Re-running is safe: everything is compared first and only differences are written. Labels and rulesets that are
 not declared here are reported, never deleted.
 
-Requires gh, authenticated as an organization owner. Python 3.9+, standard library only.
+Plan mode and --check only read (GET). Requires gh, authenticated as an organization owner. Python 3.9+, standard library only.
 """
 
 from __future__ import annotations
@@ -25,7 +24,6 @@ import argparse
 import json
 import subprocess
 import sys
-import time
 from pathlib import Path
 from typing import Any
 
@@ -63,17 +61,6 @@ class Gh:
         if not self.apply:
             return
         self.call(path, method, body)
-
-    def write_retry(self, path: str, method: str, body: Any = None, tries: int = 4, wait: float = 5.0) -> None:
-        """`write`, trying again after `wait` seconds while GitHub answers 422 (a change that has not propagated)."""
-        for attempt in range(1, tries + 1):
-            try:
-                self.write(path, method, body)
-                return
-            except RuntimeError as err:
-                if "HTTP 422" not in str(err) or attempt == tries:
-                    raise
-                time.sleep(wait)
 
 
 def load(name: str) -> Any:
@@ -135,7 +122,7 @@ class Run:
             self.change(repo, "security", "turn on Dependabot security updates")
             self.gh.write(f"repos/{self.org}/{repo}/automated-security-fixes", "PUT")
 
-    def security(self, repo: str, info: dict, entry: dict | None = None) -> None:
+    def security(self, repo: str, info: dict) -> None:
         if info.get("visibility") != "public":
             self.dependabot(repo)
             print("  security  private repository: Dependabot only (secret scanning, private vulnerability "
@@ -153,13 +140,8 @@ class Run:
         pvr = self.gh.call(f"repos/{self.org}/{repo}/private-vulnerability-reporting", ok_missing=True) or {}
         if not pvr.get("enabled"):
             self.change(repo, "security", "turn on private vulnerability reporting")
-            # Right after a repository goes public the endpoint can answer 422 for a few seconds.
-            self.gh.write_retry(f"repos/{self.org}/{repo}/private-vulnerability-reporting", "PUT")
+            self.gh.write(f"repos/{self.org}/{repo}/private-vulnerability-reporting", "PUT")
         cs = self.gh.call(f"repos/{self.org}/{repo}/code-scanning/default-setup", ok_missing=True) or {}
-        # "code_scanning": "advanced" in the entry: the repository runs its own CodeQL workflow, and turning the
-        # default setup on next to it would double the analysis and fight over the same results.
-        if (entry or {}).get("code_scanning") == "advanced":
-            return
         if cs and cs.get("state") != "configured":
             self.change(repo, "security", "turn on code scanning (default setup)")
             try:
@@ -196,17 +178,6 @@ class Run:
                         f"make '{conf['name']}' the default for new {want['default_for_new_repos']} repositories")
             self.gh.write(f"orgs/{self.org}/code-security/configurations/{conf['id']}/defaults", "PUT",
                           {"default_for_new_repos": want["default_for_new_repos"]})
-
-    # -- settings only the web interface can change ------------------------------------------------------------
-    def manual_checks(self, info: dict) -> None:
-        """Print the UI-only settings the API lets us read and that are not as required. Never counts as drift."""
-        open_items = []
-        if not info.get("two_factor_requirement_enabled"):
-            open_items.append("Settings > Authentication security: require two-factor authentication")
-        for item in open_items:
-            print(f"  manual    [ ] {item}")
-        if open_items:
-            print("  manual    the other UI-only items are listed in org/ORG-SETTINGS.md")
 
     # -- organisation Actions policy ---------------------------------------------------------------------------
     def org_actions(self, allow: dict, extra_patterns: list[str], policy: dict) -> None:
@@ -270,7 +241,7 @@ class Run:
         return sets
 
     def rulesets(self, repo: str, info: dict, entry: dict, policy: dict) -> None:
-        if info.get("visibility") != "public":
+        if info.get("visibility") != "public" and self.plan in ("", "free"):
             print("  rulesets  skipped: GitHub Free enforces rulesets on public repositories only")
             return
         existing = {r["name"]: r["id"] for r in self.gh.call(f"repos/{self.org}/{repo}/rulesets") or []}
@@ -291,6 +262,26 @@ class Run:
                 self.gh.write(f"repos/{self.org}/{repo}/rulesets/{rid}", "PUT", rs)
         for name in sorted(set(existing) - {r["name"] for r in wanted}):
             print(f"  rulesets  note: '{name}' is not declared here (left alone)")
+
+    def org_rulesets(self, names: list[str]) -> None:
+        """Organization rulesets declared in org/org-rulesets/<name>.json (Enterprise Cloud or Team plan)."""
+        existing = {r["name"]: r["id"] for r in self.gh.call(f"orgs/{self.org}/rulesets") or []
+                    if r.get("source_type") == "Organization"}
+        for name in names:
+            rs = json.loads((HERE / "org-rulesets" / f"{name}.json").read_text())
+            rid = existing.get(rs["name"])
+            if rid is None:
+                self.change(self.org, "rulesets", f"create organization ruleset {rs['name']}")
+                self.gh.write(f"orgs/{self.org}/rulesets", "POST", rs)
+                continue
+            have = self.gh.call(f"orgs/{self.org}/rulesets/{rid}")
+            if (subset_differs(sorted(rs["rules"], key=lambda r: r["type"]),
+                               sorted(have.get("rules", []), key=lambda r: r["type"]))
+                    or have.get("enforcement") != rs["enforcement"]
+                    or subset_differs(rs["conditions"], have.get("conditions"))
+                    or len(rs["bypass_actors"]) != len(have.get("bypass_actors", []))):
+                self.change(self.org, "rulesets", f"update organization ruleset {rs['name']}")
+                self.gh.write(f"orgs/{self.org}/rulesets/{rid}", "PUT", rs)
 
     # -- labels ------------------------------------------------------------------------------------------------
     def labels(self, repo: str, labels: list[dict]) -> None:
@@ -334,9 +325,12 @@ def run_org(gh: Gh, org: str, cfg: dict, policy: dict, labels: list[dict], args:
             run.org_security(policy)
         if "actions" in sections:
             run.org_actions(load("actions-allowlist.json"), cfg.get("actions_patterns", []), policy)
-        run.manual_checks(info)
         if "rulesets" in sections and info.get("plan", {}).get("name") == "free":
             print("  rulesets  note: GitHub Free has no organization rulesets; each public repository gets a copy")
+        elif "rulesets" in sections:
+            print("  rulesets  note: Enterprise Cloud: enterprise rulesets (kokeb-labs/enterprise) cover every "
+                  "repository, private ones too; organization rulesets below are declared in org/org-rulesets/")
+            run.org_rulesets(cfg.get("org_rulesets", []))
 
     for repo in targets:
         if repo not in live:
@@ -348,10 +342,14 @@ def run_org(gh: Gh, org: str, cfg: dict, policy: dict, labels: list[dict], args:
             print("  note      not in repos.json: shared settings only; add an entry for description and topics")
             entry = {}
         repo_info = gh.call(f"repos/{org}/{repo}")
+        want_vis = entry.get("visibility")
+        if want_vis and repo_info.get("visibility") != want_vis:
+            print(f"  note      visibility is {repo_info.get('visibility')}, declared {want_vis} "
+                  "(the script never changes visibility; an owner does)")
         if "settings" in sections:
             run.settings(repo, repo_info, entry, policy)
         if "security" in sections:
-            run.security(repo, repo_info, entry)
+            run.security(repo, repo_info)
         if "actions" in sections:
             run.actions(repo, repo_info, policy)
         if "rulesets" in sections:

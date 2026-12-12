@@ -1,8 +1,7 @@
 # Settings as code
 
-Kokeb Labs runs three GitHub organizations: `kokeb-labs` (the templates, CI, docs and everything shared),
-`kokeb-labs-drivers` (the chip drivers) and `kokeb-labs-boards` (the open boards, libraries and circuit blocks).
-Every organization, and every repository in them, gets the same
+Kokeb Labs runs two GitHub organizations: `kokeb-labs` (the template, CI, docs and everything shared) and
+`kokeb-labs-drivers` (the chip drivers). Both organizations, and every repository in them, get the same
 organization settings, repository settings, security features, Actions policy, rulesets and labels. They are
 declared here and applied by one script, so a new repository is set up the same way as the first one and drift
 shows up in a dry run. The drivers' organization keeps no settings of its own: they all live here.
@@ -13,7 +12,7 @@ shows up in a dry run. The drivers' organization keeps no settings of its own: t
 | [`repos.json`](repos.json) | One entry per organization under `orgs`: its profile (name, description, URL), the Actions patterns it allows besides its own repositories, and one entry per repository (kind, description, topics, homepage, per-repository overrides) |
 | [`labels.json`](labels.json) | The label set |
 | [`rulesets/`](rulesets) | Branch and tag rulesets |
-| [`actions-allowlist.json`](actions-allowlist.json) | The Actions policy of every organization: which third-party actions may run, and SHA pinning |
+| [`actions-allowlist.json`](actions-allowlist.json) | The Actions policy of both organizations: which third-party actions may run, and SHA pinning |
 | [`ORG-SETTINGS.md`](ORG-SETTINGS.md) | Organization-level settings the API can't set, done once by an owner in the GitHub UI |
 
 ## Running it
@@ -44,30 +43,26 @@ Without `--repo`, each section also covers the organization itself:
 
 ## Adding a repository
 
-1. Create it (from `driver-template` for a driver or library, from `board-template` for a board). Chip drivers go in
-   `kokeb-labs-drivers`, boards, KiCad libraries and circuit blocks in `kokeb-labs-boards`, everything else in
-   `kokeb-labs`.
+1. Create it (from `driver-template` for a driver or library). Chip drivers go in `kokeb-labs-drivers`,
+   everything else in `kokeb-labs`.
 2. Add its entry under its organization in `repos.json`, in a pull request. A repository whose CI gate doesn't
-   exist yet gets `"required_checks": []` until it does, and one that runs its own CodeQL workflow gets
-   `"code_scanning": "advanced"`, so the tool leaves the default setup off.
+   exist yet gets `"required_checks": []` until it does.
 3. After the merge, an owner runs `python3 org/kokeb_org.py --org <org> --repo <name> --apply`.
 
 A repository that moves to the other organization moves its entry with it.
 
-## Three organizations, one CI
+## Two organizations, one CI
 
 The drivers call the reusable workflows in `kokeb-labs/ci-tools` and start from `kokeb-labs/driver-template`, which
 are public. `kokeb-labs-drivers` therefore allows `kokeb-labs/*` as well as its own `kokeb-labs-drivers/*`
-(`actions_patterns` in `repos.json`); `kokeb-labs-boards` allows `kokeb-labs/*` the same way. The actions a
-reusable workflow uses are checked against the policy of the organization that calls it, so every organization shares
-one allow-list. The board repositories start with a self-contained CI (their required check is `gate`, not
-`CI gate / gate`) and move to reusable workflows as `ci-tools` gains the board checks.
+(`actions_patterns` in `repos.json`). The actions a reusable workflow uses are checked against the policy of the
+organization that calls it, so both organizations share one allow-list.
 
 ## Trying out a new action
 
-Actions in any organization may only come from GitHub, from `kokeb-labs` (and in `kokeb-labs-drivers` and
-`kokeb-labs-boards`, from that organization itself), or from the third-party actions in
-[`actions-allowlist.json`](actions-allowlist.json), and every one must be pinned to a full commit SHA. That stops a
+Actions in either organization may only come from GitHub, from `kokeb-labs` (and in `kokeb-labs-drivers`, from
+that organization itself), or from the third-party actions in [`actions-allowlist.json`](actions-allowlist.json),
+and every one must be pinned to a full commit SHA. That stops a
 compromised or retagged action from running with our tokens. It doesn't stop you from building CI:
 
 | You want to | Do this |
@@ -142,3 +137,11 @@ When a second maintainer joins:
 2. Change every `.github/CODEOWNERS` to `* @kokeb-labs/maintainers` (one pull request per repository).
 3. Set `"review_mode": "team"` and run `--apply`. Pull requests then need one approving review from a code owner,
    after the last push. Owners can still merge their own pull requests through the pull request page.
+
+## Boards organization and Enterprise Cloud (draft)
+
+All organizations are on the enterprise plan, so private repositories get rulesets too (from the enterprise
+rulesets in `kokeb-labs/enterprise`) and the script no longer skips them. `kokeb-labs-boards` holds boards with
+per-repository visibility (`visibility` in `repos.json` is reported, never changed). Board release tags
+(`rev*`, `<board>/rev*`) are protected by the organization ruleset in [`org-rulesets/`](org-rulesets), listed under
+`org_rulesets` in `repos.json`. Plan: `docs/GITHUB-PLAN.md` in the platform repository.
