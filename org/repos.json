@@ -111,29 +111,6 @@
           "description": "Licensed coding standards: editions, hashes and private notes (no standard text)",
           "required_checks": []
         },
-        "kb-core": {
-          "kind": "library",
-          "description": "C++20 firmware core built to MISRA C++:2023 and IEC 62304 Class C: utilities, FreeRTOS/ThreadX wrappers, bus and DMA interfaces and device handlers, with chip drivers pinned as release tags.",
-          "topics": [
-            "kokeb-labs",
-            "embedded",
-            "firmware",
-            "cpp20",
-            "misra-cpp",
-            "iec-62304",
-            "rtos",
-            "freertos",
-            "threadx",
-            "hal",
-            "dma",
-            "esp32",
-            "stm32"
-          ],
-          "homepage": "https://kokeb-labs.github.io/kb-core/",
-          "required_checks": [
-            "CI gate / gate"
-          ]
-        },
         "driver-factory": {
           "kind": "meta",
           "description": "Driver factory: job state, evidence and CI-slot locks for agent-built drivers (private)",
@@ -270,6 +247,55 @@
             "firmware",
             "embedded",
             "nefas"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "kb-core": {
+          "kind": "library",
+          "description": "C++20 firmware core built to MISRA C++:2023 and IEC 62304 Class C: utilities, FreeRTOS/ThreadX wrappers, bus and DMA interfaces and device handlers, with chip drivers pinned as release tags.",
+          "topics": [
+            "kokeb-labs",
+            "embedded",
+            "firmware",
+            "cpp20",
+            "misra-cpp",
+            "iec-62304",
+            "rtos",
+            "freertos",
+            "threadx",
+            "hal",
+            "dma",
+            "esp32",
+            "stm32"
+          ],
+          "homepage": "https://kokeb-labs.github.io/kb-core/",
+          "required_checks": [
+            "CI gate / gate"
+          ]
+        },
+        "kb-boot": {
+          "kind": "library",
+          "description": "kb-boot: the reusable boot and update framework of the product firmware (secure boot, image slots, signed updates).",
+          "topics": [
+            "kokeb-labs",
+            "embedded",
+            "firmware",
+            "bootloader",
+            "secure-boot",
+            "ota"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "nefas-controller-mbd": {
+          "kind": "model",
+          "description": "Nefas controller: model-based design of the control loop, its contract with the firmware and the released code bundles.",
+          "topics": [
+            "kokeb-labs",
+            "nefas",
+            "model-based-design",
+            "control"
           ],
           "homepage": "",
           "required_checks": []
