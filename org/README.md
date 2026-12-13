@@ -123,7 +123,7 @@ After the merge an owner runs `python3 org/kokeb_org.py --section actions --appl
 
 | Section | Setting |
 | --- | --- |
-| Merging | Squash only; the PR title and body become the commit; head branches deleted on merge; auto-merge allowed; "update branch" offered |
+| Merging | Squash only; the PR title becomes the commit subject and the branch's commit messages its body; head branches deleted on merge; auto-merge allowed; "update branch" offered |
 | Web edits | Sign-off required, so commits made in the browser pass the DCO check |
 | Features | Issues on; wiki and classic projects off; Discussions only on `.github`, which hosts the organization's |
 | Security (public repositories) | Secret scanning, push protection, Dependabot alerts, Dependabot security updates, private vulnerability reporting, CodeQL default setup |
