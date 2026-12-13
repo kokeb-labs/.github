@@ -4,7 +4,7 @@
     "kokeb-labs": {
       "profile": {
         "name": "Kokeb Labs",
-        "description": "Open, brand-free drivers and firmware building blocks for embedded systems.",
+        "description": "An open ecosystem for connected hardware: platform, drivers, boards, HIL and robotics.",
         "blog": "https://kokeb-labs.github.io",
         "email": "kokeblabs@gmail.com",
         "billing_email": "kokeblabs@gmail.com"
