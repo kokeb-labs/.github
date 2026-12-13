@@ -12,10 +12,22 @@ shows up in a dry run. The drivers' organization keeps no settings of its own: t
 | --- | --- |
 | [`policy.json`](policy.json) | Settings shared by every organization and repository: member privileges, the default code security configuration, repository settings, the review mode, the default required check, the Actions token policy |
 | [`repos.json`](repos.json) | One entry per organization under `orgs`: its profile (name, description, URL), the Actions patterns it allows besides its own repositories, and one entry per repository (kind, description, topics, homepage, per-repository overrides) |
+| [`topics.json`](topics.json) | The repository topic vocabulary: type, product, platform, bus and function |
 | [`labels.json`](labels.json) | The label set |
 | [`rulesets/`](rulesets) | Branch and tag rulesets |
 | [`actions-allowlist.json`](actions-allowlist.json) | The Actions policy of every organization: which third-party actions may run, and SHA pinning |
 | [`ORG-SETTINGS.md`](ORG-SETTINGS.md) | Organization-level settings the API can't set, done once by an owner in the GitHub UI |
+
+## Topics
+
+Topics are for filtering, so each repository takes few of them, all from [`topics.json`](topics.json): its type first
+(`driver`, `hal`, `port`, `bsp`, `board`, `firmware`, `library`, `model`, `os`, `cloud`, `app`, `robot`, `assets`,
+`tool`, `template`, `docs`, `community`), then the product it belongs to (`vortex`, `nefas`, `plexus`, `pulsar`,
+`nebula`, `probe`, `eskista`), the platform (`esp32`, `stm32`, `linux`, `kicad`, `cpp`, `python`, `ros2`, `mujoco`)
+and, for a driver, its bus and what it drives (`sensor`, `motor`, `actuator`, `memory`, `display`, `led`, `power`,
+`io`, `security`). Five at most. The organization name already says Kokeb Labs, and the repository name already
+says the part number, so neither is a topic. `kokeb_org.py` refuses a topic that is not in the vocabulary; a new
+one is a pull request to `topics.json`.
 
 ## Running it
 
