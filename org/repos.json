@@ -139,22 +139,6 @@
           "description": "Driver factory: job state, evidence and CI-slot locks for agent-built drivers (private)",
           "required_checks": []
         },
-        "hal-plexus": {
-          "kind": "hal",
-          "description": "Plexus HAL: the hardware layer of the Plexus valve controller board (drives valve manifolds) on ESP32-S3, built on kb-core, drivers and port-esp32. Devicetree-configured.",
-          "topics": [
-            "kokeb-labs",
-            "hal",
-            "embedded",
-            "cpp20",
-            "esp32-s3",
-            "devicetree"
-          ],
-          "homepage": "",
-          "required_checks": [
-            "gate"
-          ]
-        },
         "bsp-template": {
           "kind": "template",
           "description": "Start a new board support package: the BSP contract (vendor tool input, pinned generation, patches with reasons, overlay and hooks), devicetree output, checks and CI.",
@@ -244,6 +228,22 @@
             "stm32h747",
             "devicetree",
             "dual-core"
+          ],
+          "homepage": "",
+          "required_checks": [
+            "gate"
+          ]
+        },
+        "hal-plexus": {
+          "kind": "hal",
+          "description": "Plexus HAL: placeholder for a future valve-manifold controller board on ESP32-S3. Holds the board description; code arrives when the board is designed.",
+          "topics": [
+            "kokeb-labs",
+            "hal",
+            "embedded",
+            "cpp20",
+            "esp32-s3",
+            "devicetree"
           ],
           "homepage": "",
           "required_checks": [
