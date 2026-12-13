@@ -286,6 +286,15 @@
           "homepage": "",
           "required_checks": []
         },
+        "embedded-linux-primer": {
+          "kind": "docs",
+          "description": "Build the whole software stack of an embedded Linux board from source, one small board directory at a time.",
+          "topics": [
+            "linux"
+          ],
+          "homepage": "https://kokeb-labs-platform.github.io/embedded-linux-primer/",
+          "required_checks": []
+        },
         "kb-core": {
           "kind": "library",
           "description": "C++20 firmware core for MCUs: utilities, RTOS wrapper, bus contracts, DMA model, device handlers and an ESP32 port.",
