@@ -1,9 +1,11 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/mark/mark-dark.svg">
-  <img src="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/mark/mark.svg" alt="" width="96" height="96">
-</picture>
-
-# Kokeb Labs
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/mark/mark-dark.svg">
+    <img src="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/mark/mark.svg"
+      alt="" width="48" height="48" align="center">
+  </picture>
+  Kokeb Labs
+</h1>
 
 Open embedded C++ for real hardware. We build the software between your firmware and the chips on your board:
 C++20 chip drivers that never call a vendor SDK, a framework that joins them, and the tools and process that keep
