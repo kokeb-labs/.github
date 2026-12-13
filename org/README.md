@@ -1,7 +1,8 @@
 # Settings as code
 
-Kokeb Labs runs three GitHub organizations: `kokeb-labs` (the templates, CI, docs and everything shared),
-`kokeb-labs-drivers` (the chip drivers) and `kokeb-labs-boards` (the open boards, libraries and circuit blocks).
+This script covers five GitHub organizations: `kokeb-labs` (the templates, CI, docs and everything shared),
+`kokeb-labs-platform` (Pulsar, Nebula, Probe and product firmware), `kokeb-labs-drivers` (the chip drivers),
+`kokeb-labs-boards` (the open boards, libraries and circuit blocks) and `kokeb-labs-robotics` (robot apps and designs).
 Every organization, and every repository in them, gets the same
 organization settings, repository settings, security features, Actions policy, rulesets and labels. They are
 declared here and applied by one script, so a new repository is set up the same way as the first one and drift
@@ -45,8 +46,8 @@ Without `--repo`, each section also covers the organization itself:
 ## Adding a repository
 
 1. Create it (from `driver-template` for a driver or library, from `board-template` for a board). Chip drivers go in
-   `kokeb-labs-drivers`, boards, KiCad libraries and circuit blocks in `kokeb-labs-boards`, everything else in
-   `kokeb-labs`.
+   `kokeb-labs-drivers`, boards, KiCad libraries and circuit blocks in `kokeb-labs-boards`, Pulsar, Nebula, Probe and
+   product firmware (an application and its HAL) in `kokeb-labs-platform`, everything else in `kokeb-labs`.
 2. Add its entry under its organization in `repos.json`, in a pull request. A repository whose CI gate doesn't
    exist yet gets `"required_checks": []` until it does, and one that runs its own CodeQL workflow gets
    `"code_scanning": "advanced"`, so the tool leaves the default setup off.

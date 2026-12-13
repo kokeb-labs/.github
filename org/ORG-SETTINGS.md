@@ -1,6 +1,7 @@
 # Organization settings
 
-These apply to all three organizations, `kokeb-labs`, `kokeb-labs-drivers` and `kokeb-labs-boards`, at
+These apply to every organization in `repos.json` (`kokeb-labs`, `kokeb-labs-platform`, `kokeb-labs-drivers`,
+`kokeb-labs-boards`, `kokeb-labs-robotics`), at
 `https://github.com/organizations/<org>/settings`. They protect each organization as a whole. `kokeb_org.py` sets
 what the API allows: the profile fields, base permission, repository and Pages creation, forking, web sign-off, the
 default code security configuration and the Actions policy. The rest is done once by an owner in the UI and is

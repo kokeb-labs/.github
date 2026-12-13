@@ -205,6 +205,53 @@
         }
       }
     },
+    "kokeb-labs-platform": {
+      "profile": {
+        "name": "Kokeb Labs Platform",
+        "description": "Pulsar, the embedded Linux platform; Nebula, the fleet cloud; Probe, the device agent; and the product firmware built on kb-core.",
+        "blog": "https://kokeb-labs.github.io"
+      },
+      "actions_patterns": [
+        "kokeb-labs/*"
+      ],
+      "repos": {
+        ".github": {
+          "kind": "meta",
+          "description": "Organization profile, community files, issue and discussion forms and the pull request template for Kokeb Labs Platform.",
+          "topics": [
+            "kokeb-labs",
+            "community"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "kb-pulsar": {
+          "kind": "software",
+          "description": "Pulsar: the Kokeb Labs embedded Linux platform (Yocto), with secure boot, signed updates and the device services.",
+          "topics": [
+            "kokeb-labs",
+            "embedded-linux",
+            "yocto",
+            "pulsar"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "kb-nebula": {
+          "kind": "software",
+          "description": "Nebula: the Kokeb Labs fleet cloud: device identity, contracts, over-the-air updates, the API and the console.",
+          "topics": [
+            "kokeb-labs",
+            "cloud",
+            "iot",
+            "ota",
+            "nebula"
+          ],
+          "homepage": "",
+          "required_checks": []
+        }
+      }
+    },
     "kokeb-labs-drivers": {
       "profile": {
         "name": "Kokeb Labs Drivers",
