@@ -362,8 +362,29 @@ def run_org(gh: Gh, org: str, cfg: dict, policy: dict, labels: list[dict], args:
     return run.drift
 
 
+def topic_errors(orgs: dict[str, Any]) -> list[str]:
+    """Every repository's topics must come from topics.json: one type first, five at most."""
+    vocab = load("topics.json")
+    facets = vocab["facets"]
+    known = {t for words in facets.values() for t in words}
+    errors = []
+    for org, o in orgs.items():
+        for repo, entry in o.get("repos", {}).items():
+            topics = entry.get("topics", [])
+            where = f"{org}/{repo}"
+            if not topics or topics[0] not in facets["type"]:
+                errors.append(f"{where}: the first topic must be a type from topics.json")
+            if len(topics) > vocab["max_per_repo"]:
+                errors.append(f"{where}: more than {vocab['max_per_repo']} topics")
+            errors += [f"{where}: topic '{t}' is not in topics.json" for t in topics if t not in known]
+    return errors
+
+
 def main() -> int:
     orgs = load("repos.json")["orgs"]
+    if errors := topic_errors(orgs):
+        print("\n".join(errors), file=sys.stderr)
+        return 2
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--apply", action="store_true", help="write the changes")

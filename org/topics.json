@@ -1,0 +1,63 @@
+{
+  "_comment": "The repository topic vocabulary. Every repository in repos.json takes one type, then at most one product and the platform, bus and function topics that help to filter it: no more than five. kokeb_org.py refuses any other topic. The organization name already says Kokeb Labs, so kokeb-labs is not a topic.",
+  "max_per_repo": 5,
+  "facets": {
+    "type": {
+      "driver": "a chip or device driver",
+      "hal": "a board's hardware layer",
+      "port": "kb-core on one MCU family",
+      "bsp": "board support package",
+      "board": "a hardware design",
+      "firmware": "product application firmware",
+      "library": "shared code used by other repositories",
+      "model": "a model-based design",
+      "os": "an operating system image",
+      "cloud": "a cloud service",
+      "app": "a desktop or host application",
+      "robot": "a robot's design and assets",
+      "assets": "shared models, meshes or media",
+      "tool": "developer tooling",
+      "template": "a repository template",
+      "docs": "documentation or standards",
+      "community": "community health files and profile"
+    },
+    "product": {
+      "vortex": "Vortex",
+      "nefas": "Nefas",
+      "plexus": "Plexus",
+      "pulsar": "Pulsar",
+      "nebula": "Nebula",
+      "probe": "Probe",
+      "eskista": "Eskista"
+    },
+    "platform": {
+      "esp32": "Espressif ESP32 family",
+      "stm32": "ST STM32 family",
+      "linux": "embedded or host Linux",
+      "kicad": "KiCad hardware",
+      "python": "Python",
+      "cpp": "C++",
+      "ros2": "ROS 2",
+      "mujoco": "MuJoCo simulation"
+    },
+    "bus": {
+      "spi": "SPI",
+      "i2c": "I2C",
+      "uart": "UART or serial",
+      "can": "CAN or CANopen",
+      "adc": "analog input",
+      "usb": "USB"
+    },
+    "function": {
+      "sensor": "measures something",
+      "motor": "drives a motor",
+      "actuator": "drives a valve or solenoid",
+      "memory": "stores data",
+      "display": "shows something",
+      "led": "drives LEDs",
+      "power": "power management",
+      "io": "general I/O expansion",
+      "security": "secure element or root of trust"
+    }
+  }
+}
