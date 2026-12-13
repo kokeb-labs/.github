@@ -40,9 +40,11 @@ jobs:
       - name: JSON
         run: for f in org/*.json org/rulesets/*.json; do python -m json.tool "$f" >/dev/null || exit 1; done
       - name: Python
-        run: python -m py_compile org/kokeb_org.py brand/generate.py
+        run: python -m py_compile org/kokeb_org.py brand/generate.py brand/profile_art.py
       - name: Brand assets generate
         run: python brand/generate.py
+      - name: Organization page art is up to date
+        run: python brand/profile_art.py --check
       - name: Figures and Mermaid ban
         run: |
           python -m pip install --quiet \

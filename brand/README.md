@@ -55,6 +55,22 @@ shape, without vias.
 | `social.svg`, `social.png` | Repository social preview, 1280 x 640 |
 | `wordmark.svg` | Mark and name, for headers |
 
+## Organization pages
+
+Every organization page (`profile/README.md` in each organization's `.github` repository) opens with a banner and
+shows the same map of the six organizations, with its own one marked "You are here". Both are drawn by
+[`profile_art.py`](profile_art.py) from the organization list at its top and the mark above, in a light and a dark
+version, into [`profile/`](profile). The pages load them from this repository's `main` branch, so a new organization
+or a new tagline is one edit here and a re-run, and every page follows.
+
+```bash
+python3 brand/profile_art.py            # -> brand/profile/*.svg
+python3 brand/profile_art.py --check    # what CI runs: fails if a file is out of date
+```
+
+Each page also carries the same row of links to the six organizations and the same "Travel the ecosystem" table, so
+a visitor can move from any organization to any other.
+
 ## Colour tokens
 
 | Token | Hex | Use |
