@@ -61,13 +61,15 @@ jobs:
           persist-credentials: false
       # Outside contributors sign off every commit. The pull request author's own commits need no sign-off when
       # GitHub reports that author as an owner or member of the organisation (author_association, which a commit
-      # cannot claim); a commit by anyone else in that pull request is still checked.
+      # cannot claim) or the author is a listed maintainer (EXEMPT_LOGINS: GitHub reports a member whose membership
+      # is private as CONTRIBUTOR). A commit by anyone else in that pull request is still checked.
       - name: Every commit is signed off by its author
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           ASSOCIATION: ${{ github.event.pull_request.author_association }}
+          EXEMPT_LOGINS: N3b3x
           REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -75,6 +77,11 @@ jobs:
           case "$ASSOCIATION" in
             OWNER|MEMBER) exempt=true ;;
           esac
+          for l in $EXEMPT_LOGINS; do
+            if [ "$l" = "$PR_AUTHOR" ]; then
+              exempt=true
+            fi
+          done
           bad=0
           for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
             if [ "$exempt" = true ]; then
