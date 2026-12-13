@@ -321,14 +321,16 @@
         },
         "nefas-controller-mbd": {
           "kind": "model",
-          "description": "Nefas controller model-based design: contract, decision tables, requirements and release tooling; no model yet.",
+          "description": "Nefas controller model-based design: Simulink sources, requirements, V&V evidence, studies and release tooling.",
           "topics": [
             "model",
             "nefas",
             "python"
           ],
           "homepage": "",
-          "required_checks": []
+          "required_checks": [
+            "CI gate / gate"
+          ]
         },
         "kb-contracts": {
           "kind": "tooling",
