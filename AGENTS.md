@@ -17,11 +17,13 @@ Agents working here or in any Kokeb Labs repository follow the handbook's
   `--apply` to show the plan; only an organization owner runs it with `--apply`.
 - `brand/`: the logo generator. Regenerate the assets with `python3 brand/generate.py`; never edit generated files
   by hand.
-- `profile/README.md`: the organization page.
+- `profile/README.md`: the organization page. The banners and the ecosystem map that all six organization pages show
+  are drawn by `brand/profile_art.py` into `brand/profile/`; never edit those SVGs by hand.
 
 ## Checks before pushing
 
 - Markdown: markdownlint with line length 120 (tables and code blocks exempt).
-- Python: `python3 -m py_compile org/kokeb_org.py brand/generate.py`.
+- Python: `python3 -m py_compile org/kokeb_org.py brand/generate.py brand/profile_art.py`.
+- Organization page art: `python3 brand/profile_art.py --check` (re-run without `--check` after changing it).
 - JSON and YAML: `python3 -m json.tool` on `org/*.json` and `org/rulesets/*.json`; yamllint on `.github/`.
 - Commits are signed off (`git commit -s`).
