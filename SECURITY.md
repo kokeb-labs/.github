@@ -2,11 +2,12 @@
 
 ## Reporting a vulnerability
 
-Email [kokeblabs@gmail.com](mailto:kokeblabs@gmail.com) or report through a GitHub security
-advisory. Either way, report privately.
+Report privately through a GitHub security advisory on the affected repository. We take reports only on
+GitHub, there is no email address.
 
-GitHub's private reporting works only on public repositories. For a private repository, or if the advisory form is
-not offered, use the email. Put the same details in it as you would in the form below.
+If the repository does not offer the advisory form (some private repositories), start a discussion at
+[kokeb-labs/.github discussions](https://github.com/kokeb-labs/.github/discussions) that asks for a private
+channel and names the repository, with no details of the issue. We open a private advisory for you there.
 
 To report through a GitHub security advisory:
 
@@ -37,7 +38,7 @@ Report those upstream, and tell us too if our use of that code makes the problem
 
 - We acknowledge a report within 3 business days.
 - Within 10 business days we confirm or reject it and send an assessment: severity (CVSS v4.0 base score), the
-  affected releases and a fix plan. After that we update you at least every 14 days, in the advisory or by email,
+  affected releases and a fix plan. After that we update you at least every 14 days, in the advisory,
   until the fix ships.
 - The fix ships in a tagged release. The advisory is published once that release is out. Reporters are credited if
   they want to be.

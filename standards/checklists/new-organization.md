@@ -16,12 +16,12 @@ done in the GitHub web interface; everything else is a command or a pull request
 - [ ] **UI** Create the organization on the Free plan, named `kokeb-labs-<area>`; the owner account is its owner
 - [ ] **UI** Settings > Authentication security: *Require two-factor authentication*
 - [ ] **UI** Avatar: `brand/mark/avatar-500.png`
-- [ ] Contact and billing email are the organization's role address (`kokeblabs@gmail.com`), never a personal one;
-      `repos.json` declares both, the script sets them
+- [ ] No public contact email: `repos.json` sets the profile email to empty and the script applies it. Contact is
+      GitHub-only (security advisories, Discussions). The owner sets the billing email in the UI
 
 ### 2. Declare it (one pull request to `kokeb-labs/.github`)
-- [ ] `org/repos.json`: a new entry under `orgs` with `profile` (name, description, `blog`, `email`,
-      `billing_email`), `actions_patterns` and `repos`
+- [ ] `org/repos.json`: a new entry under `orgs` with `profile` (name, description, `blog`, and
+      `email` set to empty), `actions_patterns` and `repos`
 - [ ] `org/actions-allowlist.json`: the organization's Actions policy
 - [ ] The organization's own `.github` repository in `repos` with `"discussions": true`, `"kind": "meta"`
 - [ ] Merge helper and templates know the organization (`merge_when_green.sh`, `driver-template` default org)
@@ -29,7 +29,8 @@ done in the GitHub web interface; everything else is a command or a pull request
 ### 3. Its `.github` repository (public, from the existing ones)
 - [ ] `profile/README.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, issue forms,
       `DISCUSSION_TEMPLATE/`, pull request template
-- [ ] Every contact in those files is the role address; no personal email, no tool or author attribution
+- [ ] Every contact in those files is on GitHub (security advisories, Discussions); no email address, no tool or
+      author attribution
 - [ ] `python3 org/kokeb_org.py --org <org> --repo .github --apply`
 
 ### 4. Apply
