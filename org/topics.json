@@ -1,6 +1,16 @@
 {
-  "_comment": "The repository topic vocabulary. Every repository in repos.json takes one type, then at most one product and the platform, bus and function topics that help to filter it: no more than five. kokeb_org.py refuses any other topic. The organization name already says Kokeb Labs, so kokeb-labs is not a topic.",
-  "max_per_repo": 5,
+  "_comment": "The repository topic vocabulary. Topics are for filtering, so a repository takes the few that tell it apart: at most six (fewer is better), all from this list. Leave out what is already plain from where the repository lives or what it is called: kokeb-labs, a type that every repository of the organization shares (implied_by_org), the language the whole organization writes in, and the part number. kokeb_org.py refuses any other topic.",
+  "max_per_repo": 6,
+  "implied_by_org": {
+    "kokeb-labs-drivers": [
+      "driver",
+      "cpp"
+    ],
+    "kokeb-labs-boards": [
+      "board",
+      "kicad"
+    ]
+  },
   "facets": {
     "type": {
       "driver": "a chip or device driver",
@@ -8,7 +18,7 @@
       "port": "kb-core on one MCU family",
       "bsp": "board support package",
       "board": "a hardware design",
-      "firmware": "product application firmware",
+      "firmware": "application firmware for a product or bench device",
       "library": "shared code used by other repositories",
       "model": "a model-based design",
       "os": "an operating system image",
@@ -28,7 +38,9 @@
       "pulsar": "Pulsar",
       "nebula": "Nebula",
       "probe": "Probe",
-      "eskista": "Eskista"
+      "eskista": "Eskista",
+      "vela": "VELA modules",
+      "aemro": "AEMRO compute carriers"
     },
     "platform": {
       "esp32": "Espressif ESP32 family",
@@ -38,7 +50,9 @@
       "python": "Python",
       "cpp": "C++",
       "ros2": "ROS 2",
-      "mujoco": "MuJoCo simulation"
+      "mujoco": "MuJoCo simulation",
+      "fpga": "FPGA",
+      "solidworks": "SOLIDWORKS CAD"
     },
     "bus": {
       "spi": "SPI",

@@ -20,14 +20,22 @@ shows up in a dry run. The drivers' organization keeps no settings of its own: t
 
 ## Topics
 
-Topics are for filtering, so each repository takes few of them, all from [`topics.json`](topics.json): its type first
-(`driver`, `hal`, `port`, `bsp`, `board`, `firmware`, `library`, `model`, `os`, `cloud`, `app`, `robot`, `assets`,
-`tool`, `template`, `docs`, `community`), then the product it belongs to (`vortex`, `nefas`, `plexus`, `pulsar`,
-`nebula`, `probe`, `eskista`), the platform (`esp32`, `stm32`, `linux`, `kicad`, `cpp`, `python`, `ros2`, `mujoco`)
-and, for a driver, its bus and what it drives (`sensor`, `motor`, `actuator`, `memory`, `display`, `led`, `power`,
-`io`, `security`). Five at most. The organization name already says Kokeb Labs, and the repository name already
-says the part number, so neither is a topic. `kokeb_org.py` refuses a topic that is not in the vocabulary; a new
-one is a pull request to `topics.json`.
+Topics are for filtering, so each repository takes only the ones that tell it apart, all from
+[`topics.json`](topics.json), six at most:
+
+- a type when the organization mixes kinds (`hal`, `port`, `bsp`, `firmware`, `library`, `model`, `os`, `cloud`,
+  `app`, `robot`, `assets`, `tool`, `template`, `docs`, `community`), at most one;
+- the product it belongs to (`vortex`, `nefas`, `plexus`, `pulsar`, `nebula`, `probe`, `eskista`, `vela`, `aemro`),
+  at most one;
+- then the bus (`spi`, `i2c`, `uart`, `can`, `adc`, `usb`), the platform (`esp32`, `stm32`, `linux`, `fpga`, `python`,
+  `ros2`, `mujoco`, `solidworks`) or what it does (`sensor`, `motor`, `actuator`, `memory`, `display`, `led`, `power`,
+  `io`, `security`).
+
+Leave out what is already plain from where the repository lives or what it is called: `kokeb-labs`, the part number,
+and the type or language every repository of the organization shares (`implied_by_org` in `topics.json`: no `driver`
+or `cpp` in kokeb-labs-drivers, no `board` or `kicad` in kokeb-labs-boards). A driver there takes its bus and what it
+drives, for example `i2c` and `sensor`. `kokeb_org.py` refuses a topic that breaks these rules; a new word is a pull
+request to `topics.json`.
 
 ## Running it
 
