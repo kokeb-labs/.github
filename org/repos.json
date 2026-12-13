@@ -13,10 +13,9 @@
       "repos": {
         ".github": {
           "kind": "meta",
-          "description": "Kokeb Labs organization profile, community files, settings as code and the engineering standard.",
+          "description": "Kokeb Labs organization profile, default community files, settings as code for every organization, and the brand.",
           "topics": [
-            "community",
-            "docs"
+            "community"
           ],
           "homepage": "",
           "discussions": true,
@@ -26,11 +25,11 @@
         },
         "board-template": {
           "kind": "template",
-          "description": "Start a new board: board record, version-linked requirements trace, trace check, folders for ECAD, enclosure, firmware and manufacturing, and CI.",
+          "description": "Template for a new board repository: board record, versioned requirements trace and its check, hardware folders and CI.",
           "topics": [
             "template",
-            "board",
-            "kicad"
+            "kicad",
+            "python"
           ],
           "homepage": "",
           "required_checks": [
@@ -39,35 +38,40 @@
         },
         "ci-tools": {
           "kind": "tooling",
-          "description": "Reusable GitHub Actions workflows, lint configs and the documentation theme for Kokeb Labs repositories.",
+          "description": "Reusable GitHub Actions workflows, lint configs and the MkDocs documentation theme used across Kokeb Labs repositories.",
           "topics": [
-            "tool"
+            "tool",
+            "cpp",
+            "esp32",
+            "python"
           ],
           "homepage": "https://kokeb-labs.github.io/ci-tools/",
           "code_scanning": "advanced"
         },
         "driver-template": {
           "kind": "template",
-          "description": "Start a new chip driver or library: one command gives code, host tests, an ESP32 example, docs and CI.",
+          "description": "Template for a new C++20 chip driver or library: code, host tests, ESP32 example, docs and CI, on an example SPI chip.",
           "topics": [
             "template",
-            "driver",
-            "cpp"
+            "cpp",
+            "esp32",
+            "spi"
           ],
           "homepage": ""
         },
         "espidf-tools": {
           "kind": "tooling",
-          "description": "Build, flash and setup scripts for ESP-IDF projects and examples.",
+          "description": "Shell and Python scripts that install ESP-IDF versions and build, flash and monitor multi-app ESP-IDF projects.",
           "topics": [
             "tool",
-            "esp32"
+            "esp32",
+            "python"
           ],
           "homepage": "https://kokeb-labs.github.io/espidf-tools/"
         },
         "handbook": {
           "kind": "docs",
-          "description": "The Kokeb Labs engineering handbook: every rule for C, C++, CMake, docs, CI and agents, with the check that verifies it.",
+          "description": "The Kokeb Labs engineering standard: rules for C, C++20, CMake, docs, CI and agents, each with its enforcing check.",
           "topics": [
             "docs"
           ],
@@ -75,7 +79,7 @@
         },
         "kokeb-labs.github.io": {
           "kind": "docs",
-          "description": "The Kokeb Labs portal: projects, how we build, roadmap and contributing.",
+          "description": "Source of the Kokeb Labs portal site: the organization, its projects, how it builds, the roadmap and how to contribute.",
           "topics": [
             "docs"
           ],
@@ -83,32 +87,95 @@
         },
         "standards-private": {
           "kind": "meta",
-          "description": "Licensed coding standards: editions, hashes and private notes (no standard text)",
+          "description": "Records of the licensed coding standards: editions, PDF hashes and private interpretation notes, with no standard text.",
           "required_checks": [],
           "topics": [
             "docs"
-          ]
+          ],
+          "homepage": ""
         },
         "driver-factory": {
           "kind": "meta",
-          "description": "Driver factory: job state, evidence and CI-slot locks for agent-built drivers (private)",
+          "description": "Orchestrator and state for the agent-built driver pipeline: job files, evidence, budgets and CI-slot locks.",
           "required_checks": [],
           "topics": [
             "tool",
-            "driver"
-          ]
+            "python"
+          ],
+          "homepage": ""
         },
         "bsp-template": {
           "kind": "template",
-          "description": "Start a new board support package: the BSP contract (vendor tool input, pinned generation, patches with reasons, overlay and hooks), devicetree output, checks and CI.",
+          "description": "Board support package template: vendor tool input, pinned generation, patches, overlay, devicetree and contract check.",
           "topics": [
             "template",
-            "bsp"
+            "python"
           ],
           "homepage": "",
           "required_checks": [
             "gate"
           ]
+        },
+        "enterprise": {
+          "kind": "meta",
+          "description": "Settings as code for the Kokeb Labs GitHub enterprise: policies, rulesets, security, org inventory, architecture docs.",
+          "topics": [
+            "docs"
+          ],
+          "homepage": ""
+        },
+        "kb-root-ca-appliance": {
+          "kind": "software",
+          "description": "Offline root CA appliance for firmware-signing trust chains, on Raspberry Pi first, with replaceable key backends.",
+          "topics": [
+            "app",
+            "security",
+            "linux",
+            "python"
+          ],
+          "homepage": ""
+        },
+        "design-records": {
+          "kind": "docs",
+          "description": "Program records: status and plan files, design notes, studies and reviews; each repository's ADRs stay the record.",
+          "topics": [
+            "docs"
+          ],
+          "homepage": ""
+        },
+        "controller-mbd-template": {
+          "kind": "template",
+          "description": "Template for a model-based controller: versioned contract, generated views, SIL replay, codegen bundle and V&V docs.",
+          "topics": [
+            "template",
+            "python"
+          ],
+          "homepage": ""
+        },
+        "kokeb-skills": {
+          "kind": "tooling",
+          "description": "Engineering skills for coding agents; the repository is empty so far.",
+          "topics": [
+            "tool"
+          ],
+          "homepage": ""
+        },
+        "kokeb-system": {
+          "kind": "docs",
+          "description": "System model for the open boards: needs, board-standard requirements, product families, risks and research.",
+          "topics": [
+            "docs"
+          ],
+          "homepage": ""
+        },
+        "constellation": {
+          "kind": "software",
+          "description": "Requirements, traceability and design-controls studio: view and trace the system model and check change impact.",
+          "topics": [
+            "app",
+            "python"
+          ],
+          "homepage": ""
         }
       }
     },
@@ -133,18 +200,19 @@
         },
         "kb-pulsar": {
           "kind": "software",
-          "description": "Pulsar: the Kokeb Labs embedded Linux platform (Yocto), with secure boot, signed updates and the device services.",
+          "description": "Pulsar: hardened embedded Linux built with Yocto: signed boot, read-only verified root, encrypted data and A/B updates.",
           "topics": [
             "os",
             "pulsar",
-            "linux"
+            "linux",
+            "security"
           ],
           "homepage": "",
           "required_checks": []
         },
         "kb-nebula": {
           "kind": "software",
-          "description": "Nebula: the Kokeb Labs fleet cloud: device identity, contracts, over-the-air updates, the API and the console.",
+          "description": "Nebula: fleet cloud for Pulsar devices: inventory, events, signed releases, wave rollouts, web console and API on AWS.",
           "topics": [
             "cloud",
             "nebula"
@@ -154,11 +222,13 @@
         },
         "hal-vortex": {
           "kind": "hal",
-          "description": "Vortex HAL: the hardware layer of the Vortex V1 motor node on ESP32-C6, built on kb-core, drivers and port-esp32. Devicetree-configured.",
+          "description": "Vortex HAL for the ESP32-C6 motor node: interface, composition, managers and commissioning on kb-core; host-tested only.",
           "topics": [
             "hal",
             "vortex",
-            "esp32"
+            "esp32",
+            "can",
+            "motor"
           ],
           "homepage": "",
           "required_checks": [
@@ -167,11 +237,13 @@
         },
         "hal-nefas": {
           "kind": "hal",
-          "description": "Nefas HAL: the hardware layer of the Nefas gas controller on STM32H747 modules, built on kb-core, drivers, port-stm32 and the module BSPs. Devicetree-configured.",
+          "description": "Nefas HAL for the gas controller on an STM32H747 module: valves, pressure, compressor, dual-core; host-tested only.",
           "topics": [
             "hal",
             "nefas",
-            "stm32"
+            "stm32",
+            "actuator",
+            "sensor"
           ],
           "homepage": "",
           "required_checks": [
@@ -180,11 +252,12 @@
         },
         "hal-plexus": {
           "kind": "hal",
-          "description": "Plexus HAL: placeholder for a future valve-manifold controller board on ESP32-S3. Holds the board description; code arrives when the board is designed.",
+          "description": "Plexus HAL: board description (devicetree, sdkconfig, partitions) for the ESP32-S3 valve controller; no code yet.",
           "topics": [
             "hal",
             "plexus",
-            "esp32"
+            "esp32",
+            "actuator"
           ],
           "homepage": "",
           "required_checks": [
@@ -193,18 +266,19 @@
         },
         "app-vortex": {
           "kind": "software",
-          "description": "Vortex V1 motor node application firmware, built on hal-vortex and kb-core.",
+          "description": "Vortex application firmware: roles, safety state machine and release recipe on hal-vortex; host-only scaffold.",
           "topics": [
             "firmware",
             "vortex",
-            "esp32"
+            "esp32",
+            "motor"
           ],
           "homepage": "",
           "required_checks": []
         },
         "app-nefas": {
           "kind": "software",
-          "description": "Nefas application firmware, built on hal-nefas and kb-core.",
+          "description": "Nefas application firmware: plant and supervisor roles with the safety states on hal-nefas for the STM32H747; host-only.",
           "topics": [
             "firmware",
             "nefas",
@@ -215,21 +289,23 @@
         },
         "kb-core": {
           "kind": "library",
-          "description": "C++20 firmware core built to MISRA C++:2023 and IEC 62304 Class C: utilities, FreeRTOS/ThreadX wrappers, bus and DMA interfaces and device handlers, with chip drivers pinned as release tags.",
+          "description": "C++20 firmware core for MCUs: utilities, RTOS wrapper, bus contracts, DMA model, device handlers and an ESP32 port.",
           "topics": [
             "library",
-            "cpp"
+            "cpp",
+            "esp32"
           ],
-          "homepage": "https://kokeb-labs.github.io/kb-core/",
+          "homepage": "",
           "required_checks": [
             "CI gate / gate"
           ]
         },
         "kb-boot": {
           "kind": "library",
-          "description": "kb-boot: the reusable boot and update framework of the product firmware (secure boot, image slots, signed updates).",
+          "description": "MCU boot and update framework: signed manifest, boot record, trial and rollback logic, power-cut proof; host only.",
           "topics": [
             "library",
+            "security",
             "cpp"
           ],
           "homepage": "",
@@ -237,24 +313,27 @@
         },
         "nefas-controller-mbd": {
           "kind": "model",
-          "description": "Nefas controller: model-based design of the control loop, its contract with the firmware and the released code bundles.",
+          "description": "Nefas controller model-based design: contract, decision tables, requirements and release tooling; no model yet.",
           "topics": [
             "model",
-            "nefas"
+            "nefas",
+            "python"
           ],
           "homepage": "",
           "required_checks": []
         },
         "kb-contracts": {
           "kind": "tooling",
-          "description": "Kokeb contracts: one source for every protocol and interface (host/Ethernet, CAN, model ports), generating codecs, docs, clients and test vectors.",
+          "description": "Checkers and generators for protocol and controller-port contracts: YAML to docs, C++ codecs and test vectors.",
           "topics": [
             "tool",
-            "python"
+            "python",
+            "cpp"
           ],
           "required_checks": [
             "gate"
-          ]
+          ],
+          "homepage": ""
         }
       }
     },
@@ -272,7 +351,7 @@
       "repos": {
         ".github": {
           "kind": "meta",
-          "description": "Kokeb Labs Drivers organization profile, community files, issue and pull request templates.",
+          "description": "Community health files, issue and PR templates, and the profile page of the Kokeb Labs Drivers organization.",
           "topics": [
             "community"
           ],
@@ -284,225 +363,210 @@
         },
         "driver-ads7952": {
           "kind": "driver",
-          "description": "C++20 driver for the TI ADS7950/51/52/53 12-bit 4/8/12/16-channel SPI ADCs",
+          "description": "C++20 driver for the TI ADS7950, ADS7951, ADS7952 and ADS7953 12-bit multichannel SAR ADCs over SPI.",
           "topics": [
-            "driver",
             "spi",
-            "adc"
+            "adc",
+            "sensor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-ads7952/"
         },
         "driver-as5047u": {
           "kind": "driver",
-          "description": "C++20 driver for the ams OSRAM AS5047U 14-bit magnetic rotary position sensor (SPI)",
+          "description": "C++20 driver for the ams OSRAM AS5047U 14-bit magnetic rotary position sensor over SPI.",
           "topics": [
-            "driver",
             "spi",
             "sensor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-as5047u/"
         },
         "driver-at25040b": {
           "kind": "driver",
-          "description": "C++20 driver for the Microchip AT25010B/020B/040B SPI serial EEPROMs",
+          "description": "C++20 driver for the Microchip AT25010B, AT25020B and AT25040B serial EEPROMs over SPI.",
           "topics": [
-            "driver",
             "spi",
             "memory"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-at25040b/"
         },
         "driver-bmp581": {
           "kind": "driver",
-          "description": "C++20 driver for the Bosch BMP581 barometric pressure and temperature sensor (I2C, SPI)",
+          "description": "C++20 driver for the Bosch BMP581 barometric pressure and temperature sensor over I2C or SPI.",
           "topics": [
-            "driver",
             "i2c",
             "spi",
             "sensor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-bmp581/"
         },
         "driver-max22200": {
           "kind": "driver",
-          "description": "C++20 driver for the Analog Devices MAX22200 octal solenoid and motor driver (SPI)",
+          "description": "C++20 driver for the Analog Devices MAX22200 octal 36 V, 1 A solenoid, valve and motor driver over SPI.",
           "topics": [
-            "driver",
             "spi",
-            "actuator"
+            "actuator",
+            "motor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-max22200/"
         },
         "driver-pca9685": {
           "kind": "driver",
-          "description": "C++20 driver for the NXP PCA9685 16-channel 12-bit PWM controller (I2C)",
+          "description": "C++20 driver for the NXP PCA9685 16-channel, 12-bit PWM LED controller over I2C.",
           "topics": [
-            "driver",
             "i2c",
             "led"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-pca9685/"
         },
         "driver-pcal9555": {
           "kind": "driver",
-          "description": "C++20 driver for the NXP PCA9555 and PCAL9555A 16-bit I2C GPIO expanders",
+          "description": "C++20 driver for the NXP PCA9555 and PCAL9555A 16-bit GPIO expanders over I2C.",
           "topics": [
-            "driver",
             "i2c",
             "io"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-pcal9555/"
         },
         "driver-tle92466ed": {
           "kind": "driver",
-          "description": "C++20 driver for the Infineon TLE92466ED six-channel low-side solenoid driver (SPI)",
+          "description": "C++20 driver for the Infineon TLE92466ED six-channel low-side solenoid driver with current control, over SPI.",
           "topics": [
-            "driver",
             "spi",
             "actuator"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-tle92466ed/"
         },
         "driver-mcp9700": {
           "kind": "driver",
-          "description": "C++20 driver for the Microchip MCP9700, MCP9700A, MCP9701 and MCP9701A analog temperature sensors (ADC)",
+          "description": "C++20 driver for the Microchip MCP9700 and MCP9701 analog temperature sensors, read through an ADC.",
           "topics": [
-            "driver",
             "adc",
             "sensor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-mcp9700/"
         },
         "driver-ntc-thermistor": {
           "kind": "driver",
-          "description": "C++20 driver for NTC thermistors on an ADC, any part: B-parameter, Steinhart-Hart and lookup tables",
+          "description": "C++20 driver for generic NTC thermistors read through a resistor divider into an ADC, integer math only.",
           "topics": [
-            "driver",
             "adc",
             "sensor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-ntc-thermistor/"
         },
         "driver-fdo2": {
           "kind": "driver",
-          "description": "C++20 driver for the PyroScience FDO2 optical oxygen sensor modules on UART",
+          "description": "C++20 driver for the PyroScience FDO2 and FDO2-G2 optical oxygen sensor modules over UART.",
           "topics": [
-            "driver",
             "uart",
             "sensor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-fdo2/"
         },
         "driver-sfm-flow-meter": {
           "kind": "driver",
-          "description": "C++20 driver for the Sensirion SFM family of I2C mass flow meters (SFM3000 to SFM6000D)",
+          "description": "C++20 driver for the Sensirion SFM3000 to SFM6000D digital gas mass flow meters over I2C.",
           "topics": [
-            "driver",
             "i2c",
             "sensor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-sfm-flow-meter/"
         },
         "driver-ads9324": {
           "kind": "driver",
-          "description": "C++20 driver for the TI ADS9324 16-channel, 16-bit, 1 MSPS simultaneous-sampling SAR ADC with integrated PGA and SPI interface",
+          "description": "C++20 driver for the TI ADS9324 16-channel, 16-bit simultaneous-sampling SAR ADC with PGA, over SPI.",
           "topics": [
-            "driver",
             "spi",
-            "adc"
+            "adc",
+            "sensor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-ads9324/"
         },
         "driver-canopen-client": {
           "kind": "driver",
-          "description": "C++20 CANopen client driver: NMT master, SDO, heartbeat, EMCY, PDO and a CiA 402 drive state machine over a CAN frame port",
+          "description": "C++20 CANopen client: NMT, SDO, PDO, heartbeat, SYNC and CiA 402 drive control of nodes on a CAN bus.",
           "topics": [
-            "driver",
             "can",
             "motor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-canopen-client/"
         },
         "driver-dynamixel": {
           "kind": "driver",
-          "description": "C++20 driver for ROBOTIS DYNAMIXEL servos, protocols 1.0 and 2.0, over a half-duplex UART",
+          "description": "C++20 driver for ROBOTIS DYNAMIXEL smart servos, protocols 1.0 and 2.0, over a half-duplex UART.",
           "topics": [
-            "driver",
             "uart",
             "motor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-dynamixel/"
         },
         "driver-pf1550": {
           "kind": "driver",
-          "description": "C++20 driver for the NXP PF1550 power management IC: single-cell Li-ion linear charger, three buck regulators and three LDOs, on I2C",
+          "description": "C++20 driver for the NXP PF1550 power management IC (Li-ion charger, three bucks, three LDOs) over I2C.",
           "topics": [
-            "driver",
             "i2c",
             "power"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-pf1550/"
         },
         "driver-isf15acp4": {
           "kind": "driver",
-          "description": "C++20 driver for NKK SmartDisplay OLED pushbuttons and displays (ISF15ACP4, ISC15ANP4, ISC01P) over SPI",
+          "description": "C++20 driver for the NKK ISF15ACP4 OLED pushbutton: 96x64 colour display on write-only SPI and its switch.",
           "topics": [
-            "driver",
             "spi",
             "display"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-isf15acp4/"
         },
         "driver-ws2812-rmt": {
           "kind": "driver",
-          "description": "C++20 driver for single-wire addressable RGB and RGBW LEDs (WS2812, SK6812 and compatible) over a timed bit stream, with an ESP32 RMT port",
+          "description": "C++20 driver for WS2812 and SK6812 addressable RGB(W) LEDs on one data wire, with an ESP32 RMT port.",
           "topics": [
-            "driver",
             "led",
             "esp32"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-ws2812-rmt/"
         },
         "driver-tmc5160": {
           "kind": "driver",
-          "description": "C++20 driver for the Trinamic TMC5160 and TMC5160A stepper motor controller and driver with SPI and UART interfaces",
+          "description": "C++20 driver for the Trinamic TMC5160 and TMC5160A stepper motor controller and driver over SPI or UART.",
           "topics": [
-            "driver",
             "spi",
+            "uart",
             "motor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-tmc5160/"
         },
         "driver-tmc9660": {
           "kind": "driver",
-          "description": "C++20 driver for the TMC9660 servo controller and gate driver (bootloader, parameter mode and register mode over SPI or UART)",
+          "description": "C++20 driver for the Trinamic TMC9660 BLDC, stepper and DC motor controller and gate driver over SPI or UART.",
           "topics": [
-            "driver",
             "spi",
+            "uart",
             "motor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-tmc9660/"
         },
         "driver-alicat-basis2": {
           "kind": "driver",
-          "description": "C++20 driver for the Alicat BASIS 2 gas mass flow meters and controllers (B and BC series) over serial, with the ASCII protocol and Modbus RTU.",
+          "description": "C++20 driver for Alicat BASIS 2 gas mass flow meters and controllers over serial, ASCII or Modbus RTU.",
           "topics": [
-            "driver",
             "uart",
-            "sensor"
+            "sensor",
+            "actuator"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-alicat-basis2/"
         },
         "driver-bno08x": {
           "kind": "driver",
-          "description": "C++20 driver for the Hillcrest Labs / CEVA BNO08x family of 9-axis orientation sensors over SHTP, with I2C, SPI and UART-RVC transports.",
+          "description": "C++20 driver for the CEVA BNO080, BNO085 and BNO086 9-axis sensor hubs over I2C, SPI or UART.",
           "topics": [
-            "driver",
             "i2c",
             "spi",
-            "sensor"
+            "sensor",
+            "uart"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-bno08x/"
         },
         "port-esp32": {
           "kind": "library",
@@ -510,7 +574,7 @@
           "required_checks": [
             "CI gate / gate"
           ],
-          "description": "ESP32 family port: ESP-IDF backed implementations of the bus, GPIO, timer and RTOS interface concepts that drivers and handlers bind to.",
+          "description": "kb-core's bus, pin, clock and log contracts on ESP-IDF v5.5 and v6.1 for the ESP32 family.",
           "topics": [
             "port",
             "esp32"
@@ -522,7 +586,7 @@
           "required_checks": [
             "CI gate / gate"
           ],
-          "description": "STM32 family port: STM32 HAL/LL backed implementations of the bus, GPIO, timer and RTOS interface concepts that drivers and handlers bind to.",
+          "description": "kb-core's bus, pin, clock and log contracts on the STM32Cube HAL for the STM32 G4, H7, F4 and L4 families.",
           "topics": [
             "port",
             "stm32"
@@ -530,51 +594,49 @@
         },
         "driver-se05x": {
           "kind": "driver",
-          "description": "C++20 driver for the NXP EdgeLock SE05x secure elements (SE050, SE051, SE052) over I2C with T=1: keys, signatures, ECDH, attestation, secure storage, certificates and SCP03, with an easy hardware root-of-trust facade.",
+          "description": "C++20 driver for the NXP EdgeLock SE050, SE051 and SE052 secure elements over I2C with SCP03.",
           "topics": [
-            "driver",
             "i2c",
             "security"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-se05x/"
         },
         "driver-requests": {
           "kind": "meta",
-          "description": "Request a chip driver, a port or a target, or report a datasheet erratum. Requests are triaged on the Driver pipeline board.",
+          "description": "Issue forms to request a chip driver or an MCU port, or to report a datasheet erratum.",
           "topics": [
-            "community",
-            "driver"
+            "community"
           ],
           "homepage": "",
           "required_checks": []
         },
         "driver-tmp117": {
           "kind": "driver",
-          "description": "C++20 driver for the Texas Instruments TMP117 high-accuracy digital temperature sensor (I2C) with alert output and EEPROM",
+          "description": "C++20 driver for the TI TMP117 high-accuracy digital temperature sensor over I2C.",
           "topics": [
-            "driver",
             "i2c",
             "sensor"
           ],
-          "homepage": ""
+          "homepage": "https://kokeb-labs-drivers.github.io/driver-tmp117/"
         },
         "driver-mcc-usb-erb24": {
           "kind": "software",
-          "description": "Python driver and command line for the Measurement Computing USB-ERB24 24-relay board, over uldaq, with a hardware-free test backend.",
+          "description": "Python driver and command line for the Measurement Computing USB-ERB24 24-relay USB board, over uldaq.",
           "topics": [
-            "driver",
             "usb",
             "io",
-            "python"
+            "python",
+            "linux"
           ],
           "homepage": ""
         },
         "bsp-synapse-micro-h7": {
           "kind": "bsp",
-          "description": "Board support package for the Synapse Micro H7 module (STM32H747, Portenta-compatible): CubeMX variants, overlay, devicetree, both cores.",
+          "description": "Board support package for the Synapse Micro H7 module (dual-core STM32H747): CubeMX project, generated code, board files.",
           "topics": [
             "bsp",
-            "stm32"
+            "stm32",
+            "nefas"
           ],
           "homepage": "",
           "required_checks": [
@@ -583,7 +645,7 @@
         },
         "bsp-portenta-h7": {
           "kind": "bsp",
-          "description": "Board support package for the Arduino Portenta H7 (STM32H747): CubeMX variants, overlay, devicetree, both cores.",
+          "description": "Board support package for the Arduino Portenta H7 (dual-core STM32H747); no content committed yet.",
           "topics": [
             "bsp",
             "stm32"
@@ -592,13 +654,22 @@
           "required_checks": [
             "gate"
           ]
+        },
+        "stm32cube-tools": {
+          "kind": "tooling",
+          "description": "Pinned headless STM32CubeMX generator images, one per STM32 family pack, and the BSP regeneration check for CI.",
+          "topics": [
+            "tool",
+            "stm32"
+          ],
+          "homepage": ""
         }
       }
     },
     "kokeb-labs-boards": {
       "profile": {
         "name": "Kokeb Labs Boards",
-        "description": "Open KiCad development boards built around the Kokeb Labs drivers: traced from requirements to test results.",
+        "description": "Modules, carriers and product boards with KiCad sources and shared part libraries, traced from requirements to test results.",
         "blog": "https://kokeb-labs.github.io",
         "email": "kokeblabs@gmail.com",
         "billing_email": "kokeblabs@gmail.com"
@@ -609,7 +680,7 @@
       "repos": {
         ".github": {
           "kind": "meta",
-          "description": "Kokeb Labs Boards organization profile, community files, issue and pull request templates.",
+          "description": "Organization profile, community health files, issue and PR templates, and decision records for Kokeb Labs Boards.",
           "topics": [
             "community"
           ],
@@ -621,11 +692,11 @@
         },
         "board-bmp581-breakout": {
           "kind": "board",
-          "description": "Breakout board for the Bosch BMP581 pressure sensor, built around driver-bmp581. Concept stage.",
+          "description": "Breakout board for the Bosch BMP581 pressure sensor (I2C or SPI), built around driver-bmp581; concept stage.",
           "topics": [
-            "board",
-            "kicad",
-            "sensor"
+            "sensor",
+            "i2c",
+            "spi"
           ],
           "homepage": "",
           "required_checks": [
@@ -634,10 +705,9 @@
         },
         "kokeb-blocks": {
           "kind": "library",
-          "description": "Reusable circuit blocks that Kokeb Labs boards are assembled from, each with interfaces, requirements and verification.",
+          "description": "Reusable circuit blocks with interfaces, requirements and verification; concept stage, record format and checker only.",
           "topics": [
-            "library",
-            "kicad"
+            "library"
           ],
           "homepage": "",
           "required_checks": [
@@ -646,23 +716,9 @@
         },
         "kokeb-libs": {
           "kind": "library",
-          "description": "KiCad symbols, footprints and 3D models for Kokeb Labs boards, each with a review status and a datasheet reference.",
+          "description": "KiCad symbols, footprints and 3D models with per-part review records; concept stage, one part record so far.",
           "topics": [
-            "library",
-            "kicad"
-          ],
-          "homepage": "",
-          "required_checks": [
-            "gate"
-          ]
-        },
-        "board-synapse-micro-h7": {
-          "kind": "board",
-          "description": "Synapse Micro H7: an STM32H747 module compatible with the Portenta H7 form factor, without the radio, with an on-board SWD connector. Design records and interface package.",
-          "topics": [
-            "board",
-            "stm32",
-            "kicad"
+            "library"
           ],
           "homepage": "",
           "required_checks": [
@@ -671,9 +727,8 @@
         },
         "board-nefas-carrier": {
           "kind": "board",
-          "description": "Nefas carrier: the carrier board for Portenta-compatible H7 modules in the Nefas gas controller. Design records and interface package.",
+          "description": "Nefas carrier board for Portenta-form-factor STM32H7 modules; draft KiCad mirror of the Altium master design.",
           "topics": [
-            "board",
             "nefas",
             "stm32"
           ],
@@ -681,6 +736,102 @@
           "required_checks": [
             "gate"
           ]
+        },
+        "board-platform": {
+          "kind": "tooling",
+          "description": "Shared board tooling: repository template, docs and brand kits, parts database, trace, release and CI checks.",
+          "topics": [
+            "tool",
+            "python"
+          ],
+          "homepage": ""
+        },
+        "boards": {
+          "kind": "docs",
+          "description": "Index of Kokeb Labs board repositories: family manifests, interface specs and board submodules.",
+          "topics": [
+            "docs"
+          ],
+          "homepage": ""
+        },
+        "board-nefas-io": {
+          "kind": "board",
+          "description": "Nefas I/O board for pressure sensing and valve drive; draft KiCad mirror of the Altium master design.",
+          "topics": [
+            "nefas",
+            "sensor",
+            "actuator"
+          ],
+          "homepage": ""
+        },
+        "board-aemro-core": {
+          "kind": "board",
+          "description": "AEMRO CORE SMARC 2.x compute carrier, first variant NXP i.MX 8M Plus; draft KiCad mirror of the Altium design.",
+          "topics": [
+            "aemro",
+            "linux"
+          ],
+          "homepage": ""
+        },
+        "board-vela-fpga": {
+          "kind": "board",
+          "description": "VELA-FPGA Artix-7 FPGA module: KiCad mirror of the Altium master with requirements and trace; in design.",
+          "topics": [
+            "vela",
+            "fpga"
+          ],
+          "homepage": ""
+        },
+        "board-vela-micro-h7": {
+          "kind": "board",
+          "description": "VELA-MICRO-H7: STM32H747 module in the Portenta H7 form factor, no radio, on-board SWD; in design, not released.",
+          "topics": [
+            "vela",
+            "stm32"
+          ],
+          "homepage": "",
+          "required_checks": [
+            "gate"
+          ]
+        },
+        "board-nefas-vortex-midi": {
+          "kind": "board",
+          "description": "Vortex Midi BLDC FOC motor driver: TMC9660 with STM32G0B1, CAN-FD and encoder; draft KiCad mirror of Altium.",
+          "topics": [
+            "vortex",
+            "stm32",
+            "motor"
+          ],
+          "homepage": ""
+        },
+        "board-nefas-hmi": {
+          "kind": "board",
+          "description": "Nefas front-panel board: status screen, seven RGB LEDs and buttons on I2C; draft KiCad mirror of Altium.",
+          "topics": [
+            "nefas",
+            "display",
+            "led"
+          ],
+          "homepage": ""
+        },
+        "board-nefas-vortex-mini": {
+          "kind": "board",
+          "description": "Vortex Mini compact BLDC FOC motor driver: TMC9660 with ESP32-C6, 55 x 44 mm; draft KiCad mirror of Altium.",
+          "topics": [
+            "vortex",
+            "esp32",
+            "motor"
+          ],
+          "homepage": ""
+        },
+        "board-nefas-pressure-sense": {
+          "kind": "board",
+          "description": "Legacy Nefas pressure-sensing board, superseded by board-nefas-io; schematic-only reference, no PCB.",
+          "topics": [
+            "nefas",
+            "sensor"
+          ],
+          "homepage": ""
         }
       }
     },
@@ -698,7 +849,7 @@
       "repos": {
         ".github": {
           "kind": "meta",
-          "description": "Kokeb Labs Robotics organization profile, community files, issue and pull request templates.",
+          "description": "Organization profile, community health files, templates and CI checks for Kokeb Labs Robotics.",
           "topics": [
             "community"
           ],
@@ -710,10 +861,12 @@
         },
         "app-sw2sim": {
           "kind": "software",
-          "description": "Export SOLIDWORKS robots to simulation: a graph-based CAD add-in and a MuJoCo, URDF and USD export pipeline.",
+          "description": "SOLIDWORKS add-in and Python pipeline that export a robot graph to MuJoCo, URDF and USD.",
           "topics": [
             "app",
-            "mujoco"
+            "solidworks",
+            "mujoco",
+            "python"
           ],
           "homepage": "",
           "required_checks": [
@@ -722,10 +875,11 @@
         },
         "app-sim-prep-studio": {
           "kind": "software",
-          "description": "Make a robot simulation-ready: collision geometry, clearances, motors, reach and policy training.",
+          "description": "Browser studio that makes a robot simulation-ready: collision, clearances, motors, reach and policy training.",
           "topics": [
             "app",
-            "mujoco"
+            "mujoco",
+            "python"
           ],
           "homepage": "",
           "required_checks": [
@@ -734,11 +888,12 @@
         },
         "app-arm-studio": {
           "kind": "software",
-          "description": "Multi-arm robot app: sequences, simulation, camera feedback and live control for Dobot Magician, ArmPi Mini and more.",
+          "description": "Operator app and Python API for desktop robot arms (Dobot, ArmPi Mini, imported URDF): sequences, sim, control.",
           "topics": [
             "app",
             "ros2",
-            "mujoco"
+            "mujoco",
+            "python"
           ],
           "homepage": "",
           "required_checks": [
@@ -747,11 +902,10 @@
         },
         "app-eskista-studio": {
           "kind": "software",
-          "description": "ESKISTA Studio: a desktop app for robot models, motion capture, replay and live control.",
+          "description": "ESKISTA Studio prototype: desktop app to load robot models, edit trajectories and drive a robot over a bridge.",
           "topics": [
             "app",
-            "eskista",
-            "mujoco"
+            "eskista"
           ],
           "homepage": "",
           "required_checks": [
@@ -760,9 +914,10 @@
         },
         "robot-assets": {
           "kind": "assets",
-          "description": "Versioned collection of robot models (URDF, MJCF, USD, meshes) that apps pin as a submodule.",
+          "description": "Generated, versioned ESKISTA robot models (URDF, MJCF, meshes) with checksums, pinned by apps as a submodule.",
           "topics": [
             "assets",
+            "eskista",
             "mujoco"
           ],
           "homepage": "",
@@ -772,15 +927,29 @@
         },
         "robot-eskista": {
           "kind": "robot",
-          "description": "The Eskista humanoid: CAD, models, electronics and bill of materials.",
+          "description": "Design source for the ESKISTA robots: CAD, URDF and MuJoCo models, electronics and bill of materials.",
           "topics": [
             "robot",
-            "eskista"
+            "eskista",
+            "solidworks",
+            "mujoco"
           ],
           "homepage": "",
           "required_checks": [
             "gate"
           ]
+        },
+        "kb-dlp-projector": {
+          "kind": "software",
+          "description": "BeagleBone Black appliance that drives a TI DLP2000 projector to show robot cues on a work surface.",
+          "topics": [
+            "firmware",
+            "linux",
+            "display",
+            "ros2",
+            "python"
+          ],
+          "homepage": ""
         }
       }
     }

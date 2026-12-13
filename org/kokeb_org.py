@@ -363,20 +363,28 @@ def run_org(gh: Gh, org: str, cfg: dict, policy: dict, labels: list[dict], args:
 
 
 def topic_errors(orgs: dict[str, Any]) -> list[str]:
-    """Every repository's topics must come from topics.json: one type first, five at most."""
+    """Every repository's topics come from topics.json: at most max_per_repo, at most one type and one product, none
+    that the organization already implies."""
     vocab = load("topics.json")
     facets = vocab["facets"]
     known = {t for words in facets.values() for t in words}
     errors = []
     for org, o in orgs.items():
+        implied = set(vocab.get("implied_by_org", {}).get(org, []))
         for repo, entry in o.get("repos", {}).items():
             topics = entry.get("topics", [])
             where = f"{org}/{repo}"
-            if not topics or topics[0] not in facets["type"]:
-                errors.append(f"{where}: the first topic must be a type from topics.json")
+            if not topics:
+                errors.append(f"{where}: no topics; give it at least one from topics.json")
             if len(topics) > vocab["max_per_repo"]:
                 errors.append(f"{where}: more than {vocab['max_per_repo']} topics")
+            if len(topics) != len(set(topics)):
+                errors.append(f"{where}: a topic is listed twice")
+            for facet in ("type", "product"):
+                if sum(t in facets[facet] for t in topics) > 1:
+                    errors.append(f"{where}: more than one {facet} topic")
             errors += [f"{where}: topic '{t}' is not in topics.json" for t in topics if t not in known]
+            errors += [f"{where}: topic '{t}' is implied by {org}; leave it out" for t in topics if t in implied]
     return errors
 
 
