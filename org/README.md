@@ -30,6 +30,14 @@ python3 org/kokeb_org.py --section rulesets         # one section: settings, sec
 python3 org/kokeb_org.py --check                    # exit 1 on any drift in any organization, for a scheduled job
 ```
 
+### From GitHub
+
+`.github/workflows/org-settings.yml` runs the plan on every push to `main` that changes `org/`, then `--apply` after the
+owner approves it, and `--check` after that. Re-run the `plan` job at any time as the drift check. It needs the owner's
+classic token (`admin:org`, `repo`) as the secret `KOKEB_OWNER_TOKEN` in two environments of this repository, both
+limited to `main`: `org-settings` and `org-apply` (with the owner as required reviewer). Without it, each run stops with
+a notice and changes nothing.
+
 It compares before it writes, so re-running is safe. Labels and rulesets that aren't declared here are reported and
 left alone. Each organization ends with its own count, and the last line is the total; `--check` exits 1 when the
 total isn't 0.

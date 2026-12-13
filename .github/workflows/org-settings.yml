@@ -1,0 +1,72 @@
+# Organization settings as code (org/kokeb_org.py), applied from main with the owner's own token. Nothing here runs on
+# a pull request (ci.yml checks the files). Triggers follow the handbook policy: push only, re-run to repeat.
+#   plan    on every push to main that changes org/: prints what would change in every organization in repos.json;
+#           writes nothing. Re-run this job at any time as the drift check.
+#   apply   after plan, writes the changes; waits for the owner's approval in the `org-apply` environment.
+# The enterprise settings are applied the same way from kokeb-labs/enterprise.
+#
+# The token is a classic personal access token of the owner with admin:org and repo, stored by the owner as the secret
+# KOKEB_OWNER_TOKEN in two environments, each limited to the main branch: `org-settings` (plan) and `org-apply` (apply;
+# the owner is its required reviewer). No repository secret, so a workflow on another branch can't read it. Without
+# the secret every run stops with a notice and changes nothing.
+---
+name: org-settings
+on:
+  push:
+    branches: [main]
+    paths:
+      - "org/**"
+      - ".github/workflows/org-settings.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: org-settings
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: org-settings
+    outputs:
+      ok: ${{ steps.token.outputs.ok }}
+    env:
+      GH_TOKEN: ${{ secrets.KOKEB_OWNER_TOKEN }}
+    steps:
+      - name: Stop without the owner's token
+        id: token
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::KOKEB_OWNER_TOKEN is not set in this environment; nothing was read or changed."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: steps.token.outputs.ok == 'true'
+        with:
+          persist-credentials: false
+      - name: Plan (writes nothing)
+        if: steps.token.outputs.ok == 'true'
+        run: python3 org/kokeb_org.py
+
+  apply:
+    name: apply
+    needs: [plan]
+    if: needs.plan.outputs.ok == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: org-apply
+    env:
+      GH_TOKEN: ${{ secrets.KOKEB_OWNER_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Apply
+        run: python3 org/kokeb_org.py --apply
+      - name: Check nothing is left
+        run: python3 org/kokeb_org.py --check
