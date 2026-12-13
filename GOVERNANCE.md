@@ -29,5 +29,6 @@ required" to "one approving review from a code owner" (see [`org/README.md`](org
 
 ## Contributions and licence
 
-Contributions are accepted under the repository's licence (MIT) with a Developer Certificate of Origin sign-off on
-every commit; see [CONTRIBUTING.md](CONTRIBUTING.md#sign-off-dco). There is no contributor licence agreement.
+Contributions are accepted under the repository's licence (MIT). Contributors from outside the organisation add a
+Developer Certificate of Origin sign-off to every commit; see [CONTRIBUTING.md](CONTRIBUTING.md#sign-off-dco). There
+is no contributor licence agreement.
