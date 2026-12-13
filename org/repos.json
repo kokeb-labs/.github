@@ -6,8 +6,7 @@
         "name": "Kokeb Labs",
         "description": "An open ecosystem for connected hardware: platform, drivers, boards, HIL and robotics.",
         "blog": "https://kokeb-labs.github.io",
-        "email": "kokeblabs@gmail.com",
-        "billing_email": "kokeblabs@gmail.com"
+        "email": ""
       },
       "actions_patterns": [],
       "repos": {
@@ -342,8 +341,7 @@
         "name": "Kokeb Labs Drivers",
         "description": "C++20 chip drivers for embedded systems: hardware-agnostic, MISRA-checked, fuzzed and documented.",
         "blog": "https://kokeb-labs.github.io",
-        "email": "kokeblabs@gmail.com",
-        "billing_email": "kokeblabs@gmail.com"
+        "email": ""
       },
       "actions_patterns": [
         "kokeb-labs/*"
@@ -671,8 +669,7 @@
         "name": "Kokeb Labs Boards",
         "description": "Modules, carriers and product boards with KiCad sources and shared part libraries, traced from requirements to test results.",
         "blog": "https://kokeb-labs.github.io",
-        "email": "kokeblabs@gmail.com",
-        "billing_email": "kokeblabs@gmail.com"
+        "email": ""
       },
       "actions_patterns": [
         "kokeb-labs/*"
@@ -840,8 +837,7 @@
         "name": "Kokeb Labs Robotics",
         "description": "Tools to design, simulate and train robots: CAD to simulation, simulation preparation, robot assets and models.",
         "blog": "https://kokeb-labs.github.io",
-        "email": "kokeblabs@gmail.com",
-        "billing_email": "kokeblabs@gmail.com"
+        "email": ""
       },
       "actions_patterns": [
         "kokeb-labs/*"

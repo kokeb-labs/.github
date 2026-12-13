@@ -26,15 +26,17 @@ The organization is only as safe as its owner accounts.
 - [ ] Notifications for security alerts go to an address you read.
 - [ ] **Email privacy (UI):** Settings > Emails: *Keep my email addresses private* and *Block command line pushes
       that expose my email*. Commits use the GitHub noreply address (`<id>+<login>@users.noreply.github.com`). No
-      personal address appears in a commit, a file, a profile or a public contact; the organization's role address
-      is the only one published. Commits and pull requests carry no author or tool attribution (no co-author lines).
+      personal address appears in a commit, a file, a profile or a public contact, and no email address is published:
+      contact is GitHub-only. Commits and pull requests carry no author or tool attribution (no co-author lines).
 
 ## Profile
 
-- [ ] Name, one-line description, website and public contact email: from `repos.json` (**Kokeb Labs**,
-      **Kokeb Labs Drivers**; the email is the role address `kokeblabs@gmail.com`, which is also the billing email
-      and the security contact in each `.github/SECURITY.md`). Move all three to an address on the domain once it
-      is live.
+- [ ] Name, one-line description and website: from `repos.json` (**Kokeb Labs**, **Kokeb Labs Drivers**). The
+      public email stays empty: contact is GitHub-only, security reports through each repository's private
+      security advisories and everything else through
+      [Discussions](https://github.com/kokeb-labs/.github/discussions).
+- [ ] **UI (owner):** billing email (Settings > Billing and plans). The owner sets it; it is not declared in
+      `repos.json` and is never published.
 - [ ] **UI:** avatar `brand/mark/avatar-500.png`, for every organization.
 - [ ] **UI:** **Verified domain** (Settings > Verified and approved domains) once the domain is bought, for every
       organization. It puts a Verified badge on the organization page and stops look-alike organizations from
