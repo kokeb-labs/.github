@@ -153,7 +153,7 @@
         },
         "kokeb-skills": {
           "kind": "tooling",
-          "description": "Engineering skills for coding agents; the repository is empty so far.",
+          "description": "Kokeb Labs engineering skills for coding agents: hardware, firmware, quality and DHF workflows, with a catalog and API.",
           "topics": [
             "tool"
           ],
