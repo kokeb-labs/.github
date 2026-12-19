@@ -637,9 +637,9 @@
           ],
           "homepage": ""
         },
-        "bsp-synapse-micro-h7": {
+        "bsp-vela-micro-h7": {
           "kind": "bsp",
-          "description": "Board support package for the Synapse Micro H7 module (dual-core STM32H747): CubeMX project, generated code, board files.",
+          "description": "Board support package for the VELA-MICRO-H7 module (dual-core STM32H747): CubeMX project, generated code, board files.",
           "topics": [
             "bsp",
             "stm32",
