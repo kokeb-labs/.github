@@ -342,6 +342,17 @@
             "gate"
           ],
           "homepage": ""
+        },
+        "app-hil-sd-mux": {
+          "kind": "software",
+          "description": "HIL SD-MUX controller firmware for the STM32U083: card ownership, power and discharge interlocks, bounded auxiliary outputs; host-tested only.",
+          "topics": [
+            "firmware",
+            "sd-mux",
+            "stm32"
+          ],
+          "homepage": "",
+          "required_checks": []
         }
       }
     },
@@ -670,6 +681,17 @@
             "stm32"
           ],
           "homepage": ""
+        },
+        "bsp-hil-sd-mux": {
+          "kind": "bsp",
+          "description": "Board support for the HIL SD-MUX Plug and Flex (STM32U083KCU6): pin map, reset-safe levels and generated pin header; CubeMX planned.",
+          "topics": [
+            "bsp",
+            "sd-mux",
+            "stm32"
+          ],
+          "homepage": "",
+          "required_checks": []
         }
       }
     },
@@ -838,6 +860,18 @@
             "sensor"
           ],
           "homepage": ""
+        },
+        "board-hil-sd-mux": {
+          "kind": "board",
+          "description": "HIL SD-MUX boards: Plug and Flex USB microSD muxes (STM32U083, USB2642), RL4 relay add-on and flex tails in KiCad 10; in design, not released.",
+          "topics": [
+            "sd-mux",
+            "stm32",
+            "usb",
+            "memory"
+          ],
+          "homepage": "",
+          "required_checks": []
         }
       }
     },

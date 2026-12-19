@@ -40,7 +40,8 @@
       "probe": "Probe",
       "eskista": "Eskista",
       "vela": "VELA modules",
-      "aemro": "AEMRO compute carriers"
+      "aemro": "AEMRO compute carriers",
+      "sd-mux": "HIL SD-MUX"
     },
     "platform": {
       "esp32": "Espressif ESP32 family",
