@@ -19,6 +19,7 @@
       "bsp": "board support package",
       "board": "a hardware design",
       "firmware": "application firmware for a product or bench device",
+      "gateware": "a design for an FPGA or CPLD",
       "library": "shared code used by other repositories",
       "model": "a model-based design",
       "os": "an operating system image",
