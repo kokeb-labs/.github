@@ -6,7 +6,8 @@ Desired state lives next to this file:
   policy.json      settings shared by every organization and repository, review mode, default required checks
   repos.json       one entry per organization (profile, extra Actions patterns) with one entry per repository:
                    kind, description, topics, homepage, overrides (`code_scanning: advanced` leaves CodeQL to the
-                   repository's own workflow)
+                   repository's own workflow; `actions_access` lets workflows in other private repositories use
+                   this private repository's actions and reusable workflows)
   labels.json      the label set
   rulesets/*.json  the rulesets (main-review.<mode>.json picks the review mode)
   actions-allowlist.json  both organizations' Actions policy: allowed third-party actions, SHA pinning
@@ -31,6 +32,10 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 SECTIONS = ("settings", "security", "actions", "rulesets", "labels")
+# repos.json `actions_access`: who may use a private repository's actions and reusable workflows.
+# none: this repository only; organization: private repositories of the same organization; enterprise: private
+# repositories of every organization in the enterprise. The user level exists only for personal accounts.
+ACTIONS_ACCESS = ("none", "organization", "enterprise")
 
 
 class Gh:
@@ -244,7 +249,7 @@ class Run:
                               {"approval_policy": policy["fork_pr_approval_policy"]})
 
     # -- actions -----------------------------------------------------------------------------------------------
-    def actions(self, repo: str, info: dict, policy: dict) -> None:
+    def actions(self, repo: str, info: dict, policy: dict, entry: dict | None = None) -> None:
         want = policy["actions_workflow_permissions"]
         have = self.gh.call(f"repos/{self.org}/{repo}/actions/permissions/workflow", ok_missing=True) or {}
         if subset_differs(want, have):
@@ -256,6 +261,22 @@ class Run:
             if have is not None and have.get("approval_policy") != policy["fork_pr_approval_policy"]:
                 self.change(repo, "actions", f"set fork PR approval to {policy['fork_pr_approval_policy']}")
                 self.gh.write(path, "PUT", {"approval_policy": policy["fork_pr_approval_policy"]})
+        self.actions_access(repo, info, (entry or {}).get("actions_access"))
+
+    def actions_access(self, repo: str, info: dict, want: str | None) -> None:
+        """Who outside this repository may use its actions and reusable workflows (`actions_access` in repos.json).
+        Only private and internal repositories have the setting; a public repository's actions are open to all.
+        Left alone when the entry doesn't declare it."""
+        if want is None:
+            return
+        if info.get("visibility") == "public":
+            print(f"  actions   note: actions_access={want!r} ignored: a public repository's actions are open to all")
+            return
+        path = f"repos/{self.org}/{repo}/actions/permissions/access"
+        have = (self.gh.call(path, ok_missing=True) or {}).get("access_level")
+        if have != want:
+            self.change(repo, "actions", f"set access to its actions and reusable workflows: {have} -> {want}")
+            self.gh.write(path, "PUT", {"access_level": want})
 
     # -- rulesets ----------------------------------------------------------------------------------------------
     def wanted_rulesets(self, entry: dict, policy: dict) -> list[dict]:
@@ -353,7 +374,7 @@ def run_org(gh: Gh, org: str, cfg: dict, policy: dict, labels: list[dict], args:
         if "security" in sections:
             run.security(repo, repo_info, entry)
         if "actions" in sections:
-            run.actions(repo, repo_info, policy)
+            run.actions(repo, repo_info, policy, entry)
         if "rulesets" in sections:
             run.rulesets(repo, repo_info, entry, policy)
         if "labels" in sections:
@@ -388,9 +409,20 @@ def topic_errors(orgs: dict[str, Any]) -> list[str]:
     return errors
 
 
+def entry_errors(orgs: dict[str, Any]) -> list[str]:
+    """Per-repository overrides that GitHub would refuse."""
+    errors = []
+    for org, o in orgs.items():
+        for repo, entry in o.get("repos", {}).items():
+            access = entry.get("actions_access")
+            if access is not None and access not in ACTIONS_ACCESS:
+                errors.append(f"{org}/{repo}: actions_access '{access}' is not one of {', '.join(ACTIONS_ACCESS)}")
+    return errors
+
+
 def main() -> int:
     orgs = load("repos.json")["orgs"]
-    if errors := topic_errors(orgs):
+    if errors := topic_errors(orgs) + entry_errors(orgs):
         print("\n".join(errors), file=sys.stderr)
         return 2
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

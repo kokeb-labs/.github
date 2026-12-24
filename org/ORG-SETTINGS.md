@@ -70,6 +70,7 @@ The rows without **UI** come from `policy.json` (`org_settings`).
 | Fork pull request workflows from outside collaborators | Require approval for all outside collaborators (set by the script) |
 | Workflow permissions | Read repository contents only; don't allow GitHub Actions to create or approve pull requests (set by the script) |
 | Runners | GitHub-hosted only; no self-hosted runners on public repositories |
+| Access to a private repository's actions (per repository) | Not accessible, unless its `repos.json` entry sets `actions_access` (`organization` or `enterprise`); see [Sharing a private repository's actions](README.md#sharing-a-private-repositorys-actions). Set by the script |
 
 ## Code security
 
