@@ -7,5 +7,7 @@
 #   kokeb-docs check            what CI runs
 site_name: Kokeb Labs organisation profile
 docs_dir: ../docs
+plugins:
+  - kokeb: {brand: 2}
 extra:
   no_mermaid: true
