@@ -1,31 +1,24 @@
 # Brand
 
-The Kokeb Labs mark is **K1**: a four-point star drawn as three nested stars (navy line, copper line, solid core),
-with a small copper companion star. The layers stand for the stack: driver, core, board. The finished files are in
-[`mark/`](mark); use those, not anything in `out/`.
+The Kokeb Labs mark is **K1**: a four-point star drawn as three nested stars, with a small companion star. The layers
+stand for the stack: driver, core, board. The finished files are in [`mark/`](mark); use those, not anything in `out/`.
 
 ![Kokeb Labs mark](mark/mark-1024.png)
 
-The mark is generated, not drawn by hand. [`generate.py`](generate.py) draws it from a few numbers (the `k1-arcs`
-entry in `K_FINAL`) and writes every asset GitHub and the docs need, so a change of size, weight or colour is a
-parameter edit and a re-run.
-
-```bash
-python3 brand/generate.py --only k1-arcs   # -> brand/out/k1-arcs/
-cp brand/out/k1-arcs/* brand/mark/         # after checking the result
-python3 brand/generate.py                  # every concept ever tried -> brand/out/, with out/index.html to compare
-```
-
-PNGs need `rsvg-convert` (librsvg: `brew install librsvg`, `apt install librsvg2-bin`).
+The colours, the logo files and the brand guide come from one source, the brand kit of the hardware platform
+(`kits/brand` in `board-platform`, version 2.0.1). The files here are copies of its `dist/logo/`. Change them there and
+copy them again, never here. [`generate.py`](generate.py) keeps the concepts that led to the mark; it writes only to
+`out/`, and its drawing of K1 (`k1-arcs`) is older than the files in `mark/`.
 
 ## Using the mark
 
 - Below 64 px (favicons, avatars, the docs header) use the small version, `mark-small.svg`: the solid star and its
   companion, without the inner lines, which blur at that size.
-- On dark backgrounds use `mark-dark.svg` (gold, copper, gold). For one colour, `mark-mono.svg` takes `currentColor`.
+- On dark backgrounds use `mark-dark.svg`. For one colour, `mark-mono.svg` takes `currentColor`.
+- The gap round the companion star is empty, so the mark works on every plain background.
 - Keep clear space of at least the companion star's width on every side. Don't recolour, stretch, rotate or outline
   it, and don't add effects.
-- `wordmark.svg` is the mark with "Kokeb Labs" beside it, as used in the docs theme.
+- `wordmark.svg` is the mark with "Kokeb Labs" beside it; `wordmark-dark.svg` is for dark backgrounds.
 
 ## Concepts tried
 
@@ -48,12 +41,13 @@ shape, without vias.
 | --- | --- |
 | `mark.svg`, `mark-1024.png` | On light backgrounds |
 | `mark-dark.svg`, `mark-dark-1024.png` | On dark backgrounds |
-| `mark-mono.svg` | One colour (`currentColor`): engraving, silkscreen, single-colour print |
+| `mark-mono.svg` | One colour (`currentColor`): engraving, single-colour print |
 | `mark-small.svg` | Below 64 px |
-| `avatar.svg`, `avatar-500.png` | Organization avatar; the mark stays inside GitHub's circle crop |
+| `avatar.svg`, `avatar-500.png` | Organization avatar; the mark also fits GitHub's circle crop |
 | `favicon.svg`, `favicon-16/32/64.png` | Browser tabs and docs sites |
 | `social.svg`, `social.png` | Repository social preview, 1280 x 640 |
-| `wordmark.svg` | Mark and name, for headers |
+| `wordmark.svg`, `wordmark-dark.svg` | Mark and name, for headers |
+| `name.svg`, `name-dark.svg` | The name alone, as in the banners |
 
 ## Organization pages
 
@@ -75,17 +69,17 @@ a visitor can move from any organization to any other.
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `night` | `#0E1726` | Dark backgrounds, text on light |
-| `ink` | `#1B2A41` | Secondary dark |
-| `star` | `#F4B942` | The star; the mark on dark |
-| `copper` | `#D9773B` | Accent: copper, traces |
-| `teal` | `#2BB3A3` | Signal accent |
-| `paper` | `#FAF7F0` | Light backgrounds |
-| `mist` | `#C9D3E0` | Light lines and secondary text on dark |
+| `black` | `#0B0B0C` | Dark backgrounds, text on light |
+| `gold` | `#E8B84A` | The star and one accent; text and buttons on black |
+| `gold-700` | `#7E5C12` | Gold for text and links on light |
+| `ivory` | `#F7F6F2` | Light backgrounds, text on dark |
+| `gray` | `#4D4C4A`, `#B4B3AF` | Secondary text on light, on dark |
 
-`wordmark.svg` uses the reader's system sans-serif (Inter where installed), with "Labs" in `#9A4A17` on light and
-`star` on dark. For print or the store, set it in Space Grotesk (SIL Open Font License) and convert the text to
-outlines so the file doesn't depend on an installed font.
+Gold is never a warning, a state or a signal. A warning is black on yellow `#FFD21E` with its sign and a word.
+
+The text is IBM Plex Sans, IBM Plex Mono for code (SIL Open Font License, [`PLEX-LICENSE.txt`](PLEX-LICENSE.txt)). The
+logo files and the banners hold their text as outlines, so they need no installed font; `plex-glyphs.json` has the
+outlines for the banners.
 
 ## Before the mark goes on products
 

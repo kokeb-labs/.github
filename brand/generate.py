@@ -2,7 +2,8 @@
 """Generate the Kokeb Labs logo concepts and every asset derived from them.
 
 Every mark is drawn from a few numbers in CONCEPTS, so the same command always produces the same files, and a
-variant is a parameter change, not a redraw. Colours come from PALETTE only.
+variant is a parameter change, not a redraw. Colours come from PALETTE only. This is the record of the concepts: the
+finished logo files in brand/mark/ come from the brand kit (see brand/README.md), not from here.
 
   python3 brand/generate.py                  # all concepts -> brand/out/<concept>/
   python3 brand/generate.py --only die-star  # one concept
@@ -25,16 +26,16 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 
 PALETTE = {
-    "night": "#0E1726",   # deep navy: backgrounds, text on light
-    "ink": "#1B2A41",     # secondary dark
-    "star": "#F4B942",    # warm gold: the star
-    "copper": "#D9773B",  # PCB copper accent
-    "teal": "#2BB3A3",    # signal accent
-    "paper": "#FAF7F0",   # light background
-    "mist": "#C9D3E0",    # light lines on dark
+    "night": "#0B0B0C",   # black: backgrounds, text on light
+    "ink": "#33332F",     # secondary dark
+    "star": "#E8B84A",    # gold: the star
+    "copper": "#D39F2C",  # deeper gold: the second line and the companion on light
+    "teal": "#6A6967",    # gray: secondary lines
+    "paper": "#F7F6F2",   # ivory: light background
+    "mist": "#D6D5D1",    # light lines on dark
 }
 
-WORDMARK_FONT = "'Space Grotesk', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif"
+WORDMARK_FONT = "'IBM Plex Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 C = 256.0  # every mark is drawn in a 512 x 512 box centred here
 
 
@@ -1149,10 +1150,10 @@ def index(keys: list[str], name: str = "index.html", heading: str = "Kokeb Labs 
 @media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#0a111d;--fg:#eef1f5;--card:#121c2c;--line:#22324a;--mut:#9aa6b8}}}}
 :root[data-theme="dark"]{{--bg:#0a111d;--fg:#eef1f5;--card:#121c2c;--line:#22324a;--mut:#9aa6b8}}
 *{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}}
-main{{max-width:1100px;margin:0 auto;padding:28px 16px 60px}} h1{{font-family:'Space Grotesk',sans-serif;margin:0 0 4px}}
+main{{max-width:1100px;margin:0 auto;padding:28px 16px 60px}} h1{{font-family:'IBM Plex Sans',sans-serif;margin:0 0 4px}}
 .sub{{color:var(--mut);margin:0 0 20px}}
 .card{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}}
-.card h2{{margin:0;font-family:'Space Grotesk',sans-serif}} .card p{{margin:4px 0 12px;color:var(--mut)}}
+.card h2{{margin:0;font-family:'IBM Plex Sans',sans-serif}} .card p{{margin:4px 0 12px;color:var(--mut)}}
 .row{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}}
 .tile{{border-radius:10px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:12px}}
 .tile img{{width:100%;height:100%}} .light{{background:{PALETTE["paper"]};border:1px solid #e6e1d6}}
@@ -1161,7 +1162,7 @@ main{{max-width:1100px;margin:0 auto;padding:28px 16px 60px}} h1{{font-family:'S
 .mono{{color:{PALETTE["ink"]}}}
 .lockup{{display:flex;align-items:center;gap:14px;margin:14px 0;padding:14px;border-radius:10px;
 background:{PALETTE["paper"]};color:{PALETTE["night"]}}}
-.lockup img{{width:64px;height:64px}} .lockup span{{font:700 40px 'Space Grotesk',sans-serif;letter-spacing:.5px}}
+.lockup img{{width:64px;height:64px}} .lockup span{{font:700 40px 'IBM Plex Sans',sans-serif;letter-spacing:.5px}}
 .social{{width:100%;border-radius:10px;display:block;margin:8px 0}} code{{font-size:12px;color:var(--mut)}}
 </style></head><body><main>
 <h1>{heading}</h1>

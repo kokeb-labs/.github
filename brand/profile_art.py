@@ -3,18 +3,20 @@
 
 Every organization page (`profile/README.md` in each organization's `.github` repository) opens with a banner and
 shows the same map of the six organizations, with its own organization marked "You are here". Both are drawn here
-from the organization list below and the mark in `brand/mark/`, in a light and a dark version, so the pages look
+from the organization list below and the logo files in `brand/mark/`, in a light and a dark version, so the pages look
 alike and a new organization or a new tagline is one edit and a re-run.
 
     python3 brand/profile_art.py            write brand/profile/*.svg
     python3 brand/profile_art.py --check    exit 1 if a file in brand/profile/ differs from what would be written
 
+Text is drawn as outlines of IBM Plex Sans (`plex-glyphs.json`), so it looks the same on every device.
 Standard library only. The pages load the files from this repository's main branch.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import random
 import re
 import sys
@@ -23,19 +25,18 @@ from xml.sax.saxutils import escape
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "profile"
-FONT = "Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+GLYPHS = json.loads((HERE / "plex-glyphs.json").read_text(encoding="utf-8"))["weights"]
 
 # Colour tokens from brand/README.md.
-NIGHT, INK, STAR, COPPER, TEAL, PAPER, MIST = (
-    "#0E1726", "#1B2A41", "#F4B942", "#D9773B", "#2BB3A3", "#FAF7F0", "#C9D3E0")
+BLACK, GOLD, GOLD_700, GOLD_300, IVORY = "#0B0B0C", "#E8B84A", "#7E5C12", "#F0CB6E", "#F7F6F2"
 
 THEMES = {
-    "light": {"bg": PAPER, "edge": "#E7DFD0", "title": NIGHT, "text": INK, "muted": "#5B6678",
-              "accent": "#9A4A17", "line": "#B9C2CF", "dot": "#8C97A8", "node": NIGHT, "mark": "mark.svg",
-              "here": COPPER, "glow": "#F3E3D3"},
-    "dark": {"bg": NIGHT, "edge": INK, "title": PAPER, "text": MIST, "muted": "#8E9BB0",
-             "accent": STAR, "line": "#33445E", "dot": "#56677F", "node": STAR, "mark": "mark-dark.svg",
-             "here": COPPER, "glow": "#1F2D44"},
+    "light": {"bg": IVORY, "edge": "#D6D5D1", "title": BLACK, "text": "#33332F", "muted": "#4D4C4A",
+              "accent": GOLD_700, "line": "#B4B3AF", "dot": "#8D8C89", "node": BLACK, "mark": "mark.svg",
+              "name": "name.svg", "here": GOLD, "glow": "#F6E7C3"},
+    "dark": {"bg": BLACK, "edge": "#33332F", "title": IVORY, "text": "#D6D5D1", "muted": "#B4B3AF",
+             "accent": GOLD, "line": "#4D4C4A", "dot": "#6A6967", "node": IVORY, "mark": "mark-dark.svg",
+             "name": "name-dark.svg", "here": GOLD, "glow": "#2A2416"},
 }
 
 # The organizations, in the order the map draws them round the centre. `title` is the banner's big word.
@@ -70,11 +71,29 @@ def star_path(cx: float, cy: float, r: float, pinch: float = 0.16) -> str:
             f"Q{cx - k:.1f},{cy - k:.1f} {cx:.1f},{cy - r:.1f} Z")
 
 
-def mark(theme: dict, x: float, y: float, size: float) -> str:
-    """The real mark from brand/mark/, placed at (x, y) and scaled to `size` pixels."""
-    svg = (HERE / "mark" / theme["mark"]).read_text(encoding="utf-8")
-    inner = re.search(r"<g[^>]*>(.*)</g>", svg, re.S).group(1)
-    return f'<g transform="translate({x:.1f} {y:.1f}) scale({size / 512:.4f})">{inner}</g>'
+def logo(name: str, x: float, y: float, height: float) -> str:
+    """A logo file from brand/mark/, unchanged, with its box at (x, y) and scaled to `height` pixels."""
+    svg = (HERE / "mark" / name).read_text(encoding="utf-8")
+    box = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    w, h = (float(v) for v in box.split()[2:])
+    inner = re.search(r"</title>(.*)</svg>", svg, re.S).group(1)
+    return (f'<svg x="{x:.1f}" y="{y:.1f}" width="{height * w / h:.1f}" height="{height:.1f}" viewBox="{box}">'
+            f'{inner}</svg>')
+
+
+def words(text: str, x: float, y: float, size: float, fill: str, weight: int = 400, anchor: str = "start",
+          spacing: float = 0) -> str:
+    """`text` as outlines, its baseline at (x, y); `spacing` in pixels after each letter."""
+    font, k = GLYPHS[str(weight)], size / 1000
+    width = sum(font[c][0] * k + spacing for c in text) - spacing
+    x -= {"start": 0, "middle": width / 2}[anchor]
+    out = []
+    for c in text:
+        advance, d = font[c]
+        if d:
+            out.append(f'<path transform="translate({x:.1f} {y:.1f}) scale({k:.4f} -{k:.4f})" d="{d}"/>')
+        x += advance * k + spacing
+    return f'<g fill="{fill}">{"".join(out)}</g>'
 
 
 def starfield(t: dict, w: int, h: int, seed: int, count: int, keep_out: tuple[float, float, float, float]) -> str:
@@ -116,22 +135,16 @@ def banner(org: str, theme_name: str) -> str:
                'opacity="0.24"/>')
     out.append(f'<path d="{star_path(1182, 168, 106, 0.14)}" fill="none" stroke="{t["here"]}" stroke-width="2" '
                'opacity="0.3"/>')
-    out.append(mark(t, 64, 70, 180))
+    out.append(logo(t["mark"], 64, 70, 180))
     tx = 278
     if main:
-        out.append(f'<text x="{tx}" y="150" font-family="{FONT}" font-size="76" font-weight="700" '
-                   f'fill="{t["title"]}" letter-spacing="-1">Kokeb <tspan fill="{t["accent"]}">Labs</tspan></text>')
-        out.append(f'<text x="{tx + 2}" y="196" font-family="{FONT}" font-size="25" fill="{t["text"]}">'
-                   f'{escape(o["tagline"])}</text>')
-        out.append(f'<text x="{tx + 2}" y="238" font-family="{FONT}" font-size="19" fill="{t["muted"]}" '
-                   'letter-spacing="3">PLATFORM · DRIVERS · BOARDS · HIL · ROBOTICS</text>')
+        out.append(logo(t["name"], tx, 94, 62))
+        out.append(words(o["tagline"], tx, 202, 26, t["text"]))
+        out.append(words("PLATFORM · DRIVERS · BOARDS · HIL · ROBOTICS", tx, 242, 18, t["muted"], 600, spacing=2))
     else:
-        out.append(f'<text x="{tx + 2}" y="112" font-family="{FONT}" font-size="20" font-weight="600" '
-                   f'fill="{t["accent"]}" letter-spacing="5">KOKEB LABS</text>')
-        out.append(f'<text x="{tx}" y="186" font-family="{FONT}" font-size="78" font-weight="700" '
-                   f'fill="{t["title"]}" letter-spacing="-1">{escape(o["title"])}</text>')
-        out.append(f'<text x="{tx + 2}" y="232" font-family="{FONT}" font-size="25" fill="{t["text"]}">'
-                   f'{escape(o["tagline"])}</text>')
+        out.append(words("KOKEB LABS", tx + 2, 112, 20, t["accent"], 600, spacing=4))
+        out.append(words(o["title"], tx, 186, 78, t["title"], 600, spacing=-1))
+        out.append(words(o["tagline"], tx + 2, 232, 26, t["text"]))
     out.append("</svg>")
     return "".join(out) + "\n"
 
@@ -179,22 +192,18 @@ def ecosystem_map(here: str, theme_name: str) -> str:
         elif not centre:
             out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r + 16}" fill="{t["bg"]}"/>')
         if centre:
-            out.append(mark(t, x - 56, y - 60, 112))
+            out.append(logo(t["mark"], x - 56, y - 60, 112))
         else:
             out.append(f'<path d="{star_path(x, y, r)}" fill="{t["here"] if is_here else t["node"]}"/>')
         ty = y + r + (52 if is_here else 42)
-        weight = "700"
-        out.append(f'<text x="{x:.1f}" y="{ty:.1f}" text-anchor="middle" font-family="{FONT}" font-size="30" '
-                   f'font-weight="{weight}" fill="{t["title"]}">{escape(o["short"])}</text>')
+        out.append(words(o["short"], x, ty, 30, t["title"], 600, "middle"))
         for j, line in enumerate(o["caption"]):
-            out.append(f'<text x="{x:.1f}" y="{ty + 30 + j * 24:.1f}" text-anchor="middle" font-family="{FONT}" '
-                       f'font-size="20" fill="{t["muted"]}">{escape(line)}</text>')
+            out.append(words(line, x, ty + 30 + j * 24, 20, t["muted"], anchor="middle"))
         if is_here:
             ly = ty + 92 if centre else y - r - 40
             out.append(f'<rect x="{x - 74:.1f}" y="{ly - 24:.1f}" width="148" height="34" rx="17" '
                        f'fill="{t["here"]}"/>')
-            out.append(f'<text x="{x:.1f}" y="{ly:.1f}" text-anchor="middle" font-family="{FONT}" font-size="17" '
-                       f'font-weight="700" fill="{NIGHT}" letter-spacing="1">YOU ARE HERE</text>')
+            out.append(words("YOU ARE HERE", x, ly, 17, BLACK, 600, "middle", 1))
     out.append("</svg>")
     return "".join(out) + "\n"
 
@@ -223,7 +232,7 @@ def main() -> int:
         return 1 if stale or extra else 0
     OUT.mkdir(exist_ok=True)
     for name, text in wanted.items():
-        (OUT / name).write_text(text, encoding="utf-8")
+        (OUT / name).write_text(text, encoding="utf-8", newline="\n")
     print(f"wrote {len(wanted)} files to brand/profile/")
     return 0
 
