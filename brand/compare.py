@@ -64,7 +64,7 @@ def main() -> None:
 @media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{--bg:#0a111d;--fg:#eef1f5;--card:#121c2c;--line:#22324a;--mut:#9aa6b8}}}}
 :root[data-theme="dark"]{{--bg:#0a111d;--fg:#eef1f5;--card:#121c2c;--line:#22324a;--mut:#9aa6b8}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}}
-main{{max-width:1100px;margin:0 auto;padding:28px 16px 60px}}h1,h2{{font-family:'Space Grotesk',sans-serif}}h1{{margin:0 0 6px}}
+main{{max-width:1100px;margin:0 auto;padding:28px 16px 60px}}h1,h2{{font-family:'IBM Plex Sans',sans-serif}}h1{{margin:0 0 6px}}
 .sub{{color:var(--mut)}}.card{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}}
 .card h2{{margin:0}}.card>p{{margin:4px 0 12px;color:var(--mut)}}
 .tests{{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}}figure{{margin:0}}
@@ -76,7 +76,7 @@ figcaption{{font-size:12px;color:var(--mut);margin-top:4px;text-align:center}}
 .hdr{{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px}}
 .hdr b{{display:block;font-size:22px}}.hdr span{{color:var(--mut);font-size:14px}}
 .lock{{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:10px;background:{P["paper"]};color:{P["night"]}}}
-.lock span{{font:700 34px 'Space Grotesk',sans-serif}}'''
+.lock span{{font:700 34px 'IBM Plex Sans',sans-serif}}'''
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Kokeb Labs Logo Finalists</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
