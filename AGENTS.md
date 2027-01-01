@@ -5,6 +5,9 @@ settings-as-code and the brand files. The Kokeb Labs engineering standard lives 
 [handbook](https://kokeb-labs.github.io/handbook/) (`kokeb-labs/handbook`); [`standards/`](standards/README.md) here only
 points to it and keeps the org checklists.
 
+Hardware products have more rules (versions, release list, documents, cases, factory test): the `AGENTS.md` of the
+hardware platform repository lists where each one stands.
+
 Agents working here or in any Kokeb Labs repository follow the handbook's
 [agents page](https://kokeb-labs.github.io/handbook/standards/agents/). Read it first.
 
@@ -15,8 +18,9 @@ Agents working here or in any Kokeb Labs repository follow the handbook's
 - `org/`: settings, security, rulesets and labels as code, for `kokeb-labs`, `kokeb-labs-platform`,
   `kokeb-labs-drivers`, `kokeb-labs-boards` and `kokeb-labs-robotics`. Agents may run `org/kokeb_org.py` without
   `--apply` to show the plan; only an organization owner runs it with `--apply`.
-- `brand/`: the logo generator. Regenerate the assets with `python3 brand/generate.py`; never edit generated files
-  by hand.
+- `brand/`: copies of the logo files of brand 2. Their one source is the brand kit named in
+  [`brand/README.md`](brand/README.md): change them there and copy them again, never edit them here. `generate.py` only
+  keeps the concepts that led to the mark.
 - `profile/README.md`: the organization page. The banners and the ecosystem map that all six organization pages show
   are drawn by `brand/profile_art.py` into `brand/profile/`; never edit those SVGs by hand.
 
