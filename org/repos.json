@@ -176,6 +176,16 @@
           ],
           "homepage": "",
           "actions_access": "enterprise"
+        },
+        "website": {
+          "kind": "software",
+          "description": "Website of Kokeb Labs: product pages, documents and downloads.",
+          "topics": [
+            "app",
+            "python"
+          ],
+          "homepage": "",
+          "required_checks": []
         }
       }
     },
