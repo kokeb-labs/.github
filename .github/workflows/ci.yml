@@ -1,6 +1,6 @@
 # Checks for this repository: Markdown, YAML, JSON, the org and brand scripts, and DCO sign-off on pull requests.
 # Self-contained on purpose: every other repository's CI depends on this one and on ci-tools, so this one depends on
-# neither.
+# neither. The one exception is data: the list of exempt bots is read from ci-tools, and a failed read exempts nobody.
 name: CI gate
 
 on:
@@ -56,6 +56,9 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read  # the commits of a bot's pull request, with their signatures
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -73,6 +76,8 @@ jobs:
           ASSOCIATION: ${{ github.event.pull_request.author_association }}
           EXEMPT_LOGINS: N3b3x
           REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          PR_USER: ${{ toJSON(github.event.pull_request.user) }}
           GH_TOKEN: ${{ github.token }}
         run: |
           exempt=false
@@ -84,8 +89,30 @@ jobs:
               exempt=true
             fi
           done
+          # A commit author is only text, so a bot's commit is exempt only when a listed bot opened the pull request
+          # and GitHub itself committed (web-flow) and signed the commit. The same rule as ci-tools' dco.yml.
+          bot_commits=""
+          if [ "$(jq -r .type <<<"$PR_USER")" = Bot ]; then
+            list='repos/kokeb-labs/ci-tools/contents/tools/trusted_bots/bots.json?ref=v1'
+            if bots="$(gh api -H 'Accept: application/vnd.github.raw+json' "$list")"; then
+              bot_commits="$(gh api --paginate "repos/$REPO/pulls/$PR/commits" |
+                jq -r --argjson list "$bots" --argjson opener "$PR_USER" '
+                  def is($a; $b): $a != null and $a.login == $b.login and $a.id == $b.id;
+                  .[] | . as $c
+                  | select($c.commit.verification.verified == true and $c.commit.verification.reason == "valid"
+                      and is($c.committer; {login: "web-flow", id: 19864447}) and $c.author.type == "Bot"
+                      and any($list.bots[]; . as $bot | is($c.author; $bot) and is($opener; $bot)))
+                  | .sha')"
+            else
+              echo "::warning::no trusted bot list: every commit is checked"
+            fi
+          fi
           bad=0
           for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            if grep -qx "$c" <<<"$bot_commits"; then
+              echo "$c genuine bot commit: skipped"
+              continue
+            fi
             if [ "$exempt" = true ]; then
               login="$(gh api "repos/$REPO/commits/$c" --jq '.author.login // ""')"
               if [ -n "$login" ] && [ "$login" = "$PR_AUTHOR" ]; then
