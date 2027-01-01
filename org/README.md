@@ -78,7 +78,8 @@ Without `--repo`, each section also covers the organization itself:
    product firmware (an application and its HAL) in `kokeb-labs-platform`, everything else in `kokeb-labs`.
 2. Add its entry under its organization in `repos.json`, in a pull request. A repository whose CI gate doesn't
    exist yet gets `"required_checks": []` until it does, and one that runs its own CodeQL workflow gets
-   `"code_scanning": "advanced"`, so the tool leaves the default setup off.
+   `"code_scanning": "advanced"`, so the tool leaves the default setup off. A private repository whose actions or
+   reusable workflows other repositories call gets `"actions_access"` (see below).
 3. After the merge, an owner runs `python3 org/kokeb_org.py --org <org> --repo <name> --apply`.
 
 A repository that moves to the other organization moves its entry with it.
@@ -91,6 +92,31 @@ are public. `kokeb-labs-drivers` therefore allows `kokeb-labs/*` as well as its 
 reusable workflow uses are checked against the policy of the organization that calls it, so every organization shares
 one allow-list. The board repositories start with a self-contained CI (their required check is `gate`, not
 `CI gate / gate`) and move to reusable workflows as `ci-tools` gains the board checks.
+
+## Sharing a private repository's actions
+
+A private repository's actions and reusable workflows are reachable only from its own workflows until its
+**Access** setting says otherwise; a caller elsewhere fails with *Unable to resolve action ..., repository not
+found*. Declare who may use them with `"actions_access"` in the repository's `repos.json` entry:
+
+| Value | Who may use them |
+| --- | --- |
+| `none` | only this repository (GitHub's default) |
+| `organization` | private repositories in the same organization |
+| `enterprise` | private repositories in every organization of the enterprise (`kokeb-labs-boards`, `kokeb-labs-hil` and the others) |
+
+The `actions` section reads the setting and changes it only when the entry declares a different value; an entry
+without the field is left alone. Public repositories have no such setting (their actions are open to all), and a
+private repository's actions can't be called from public or internal repositories. The caller's organization must
+still allow the action: `kokeb-labs/*` in its `actions_patterns` (or the enterprise policy) covers every
+`kokeb-labs` repository. Workflows of the calling repositories can read the shared repository's code through the
+action, so share only what every enterprise member may see. GitHub documents the setting in
+[Sharing actions and workflows with your enterprise](https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/reuse-automations/share-with-your-enterprise)
+and the [REST endpoint](https://docs.github.com/en/enterprise-cloud@latest/rest/actions/permissions#set-the-level-of-access-for-workflows-outside-of-the-repository).
+
+`kokeb-labs/constellation` (the document builder) is `enterprise`, so the board and HIL repositories can call
+`kokeb-labs/constellation/.github/actions/documents@<full SHA>`. After a change an owner runs
+`python3 org/kokeb_org.py --org kokeb-labs --repo <name> --section actions --apply`.
 
 ## Trying out a new action
 

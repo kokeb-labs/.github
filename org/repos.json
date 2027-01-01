@@ -174,7 +174,8 @@
             "app",
             "python"
           ],
-          "homepage": ""
+          "homepage": "",
+          "actions_access": "enterprise"
         }
       }
     },
