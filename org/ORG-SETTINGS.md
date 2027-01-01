@@ -53,7 +53,7 @@ The organization is only as safe as its owner accounts.
 | Base permissions | Read | Members see everything; write comes from teams |
 | Repository creation | Owners only (members: none, public or private) | Every new repository goes through `repos.json` |
 | Repository forking | Don't allow forks of private repositories | Unreleased work stays inside |
-| Pages creation | Public allowed, private off | Docs sites are public |
+| Pages creation | Public allowed; private only where `repos.json` turns it on (`kokeb-labs-platform`) | A private or internal repository's site is private until the repository is public |
 | Admin repository permissions (**UI**) | Owners only can change visibility, delete or transfer repositories | These are hard to undo |
 | Delete or transfer issues (**UI**) | Owners only | |
 | Team creation (**UI**) | Owners only | |

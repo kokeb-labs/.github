@@ -193,7 +193,8 @@
       "profile": {
         "name": "Kokeb Labs Platform",
         "description": "Pulsar, the embedded Linux platform; Nebula, the fleet cloud; Probe, the device agent; and the product firmware built on kb-core.",
-        "blog": "https://kokeb-labs.github.io"
+        "blog": "https://kokeb-labs.github.io",
+        "members_can_create_private_pages": true
       },
       "actions_patterns": [
         "kokeb-labs/*"
