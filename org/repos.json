@@ -1,5 +1,5 @@
 {
-  "_comment": "One entry per organization: its profile (the organization page fields), the extra Actions patterns it allows besides its own repositories, and one entry per repository. kind: meta | tooling | template | driver | core | hal | docs | board | library | software | robot | assets. required_checks overrides policy.default_required_checks; [] means no required check yet.",
+  "_comment": "One entry per organization: its profile (the organization page fields), the extra Actions patterns it allows besides its own repositories, and one entry per repository. kind: meta | tooling | template | driver | core | hal | docs | board | library | gateware | software | robot | assets. required_checks overrides policy.default_required_checks; [] means no required check yet.",
   "orgs": {
     "kokeb-labs": {
       "profile": {
@@ -282,6 +282,16 @@
             "firmware",
             "nefas",
             "stm32"
+          ],
+          "homepage": "",
+          "required_checks": []
+        },
+        "gateware-nefas-carrier": {
+          "kind": "gateware",
+          "description": "Nefas carrier supervisor gateware for a MachXO2 CPLD: supplies, valve outputs and fault rules; simulated only.",
+          "topics": [
+            "gateware",
+            "nefas"
           ],
           "homepage": "",
           "required_checks": []
