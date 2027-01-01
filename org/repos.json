@@ -177,7 +177,7 @@
           "homepage": "",
           "actions_access": "enterprise"
         },
-        "website": {
+        "app-website": {
           "kind": "software",
           "description": "Website of Kokeb Labs: product pages, documents and downloads.",
           "topics": [
