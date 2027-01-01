@@ -684,7 +684,7 @@
         },
         "bsp-hil-sd-mux": {
           "kind": "bsp",
-          "description": "Board support for the HIL SD-MUX Plug and Flex (STM32U083KCU6): pin map, reset-safe levels and generated pin header; CubeMX planned.",
+          "description": "Board support for the HIL SD-MUX Plug and Flex (STM32U083): pins, clocks, peripheral drivers and card reader settings.",
           "topics": [
             "bsp",
             "sd-mux",
